@@ -113,17 +113,17 @@ Two checks keep a decoder bug apart from a real solang bug:
 
 From the last full corpus run (`report/summary.md`, solc **v0.8.22**, 1503 tests,
 10s per test, release build), against upstream solang at
-[`88c70ef`](https://github.com/hyperledger-solang/solang/commit/88c70efcac6e1ec09c541fa90054c8b8aa42ba18)
-(*Soroban crash fixes*, #2050):
+[`1faff9b`](https://github.com/hyperledger-solang/solang/commit/1faff9ba3d03dac63c514b2b89c5284171722c94)
+(*Soroban small ints*, #2052):
 
-**Headline:** of **1248** candidates (1503 − 228 filtered − 27 housekeeping),
-**583 (46.7%)** pass; **461** gaps (a checked mismatch/trap, or a clean
-compile-fail on portable source) are solang's TODO list; **138** crashes and
+**Headline:** of **1238** candidates (1503 − 238 filtered − 27 housekeeping),
+**616 (49.8%)** pass; **421** gaps (a checked mismatch/trap, or a clean
+compile-fail on portable source) are solang's TODO list; **135** crashes and
 **3** timeouts (solang should reject cleanly, not abort or hang). Call by call
-across the files that ran: **1984 pass**, **618 fail**, 417 other (skipped /
+across the files that ran: **2098 pass**, **492 fail**, 418 other (skipped /
 nofaithful / unsupported).
 
-**228** tests are excluded as EVM-only — a source-level AST scan (`src/filter.rs`)
+**238** tests are excluded as EVM-only — a source-level AST scan (`src/filter.rs`)
 drops assembly, `selfdestruct`, `ecrecover`, `tx.origin`, `msg.value`, the
 low-level `.delegatecall` / `.staticcall`, and the `block.*` globals, which the
 Soroban platform can't express, so they aren't counted against solang.
@@ -132,24 +132,26 @@ File-level buckets:
 
 | bucket | files | % | meaning |
 |---|---:|---:|---|
-| `PASS_ALL` | 514 | 34.2% | every checked call passed |
-| `PASS_SOME` | 69 | 4.6% | passed, some calls skipped |
-| `HAS_FAIL` | 171 | 11.4% | a checked mismatch/trap: a real bug |
+| `PASS_ALL` | 546 | 36.3% | every checked call passed |
+| `PASS_SOME` | 70 | 4.7% | passed, some calls skipped |
+| `HAS_FAIL` | 143 | 9.5% | a checked mismatch/trap: a real bug |
 | `ONLY_OTHER` | 62 | 4.1% | nothing checkable ran |
-| `GAP` | 290 | 19.3% | clean compile-fail on portable source: a solang gap |
-| `FILTERED` | 228 | 15.2% | compile-fail using an EVM-only feature: excluded |
+| `GAP` | 278 | 18.5% | clean compile-fail on portable source: a solang gap |
+| `FILTERED` | 238 | 15.8% | compile-fail using an EVM-only feature: excluded |
 | `UNSUPPORTED` | 1 | 0.1% | unsupported Soroban platform feature |
 | `NO_BLOCK` | 27 | 1.8% | no `// ----` expectations |
-| `CRASH` | 138 | 9.2% | uncatchable abort (caught by isolation) |
+| `CRASH` | 135 | 9.0% | uncatchable abort (caught by isolation) |
 | `TIMEOUT` | 3 | 0.2% | went over the per-test timeout |
 
 The `GAP` group used to be dominated by *"Soroban external functions can
 return at most one value"*; solang now supports multiple returns on Soroban, so
 that cause is gone (467 → 277 GAP files). #2050 then turned many crashes into
 clean errors or running tests (crashes 233 → 138), which moved some files into
-`GAP`. What remains is spread across many smaller causes, led by contract
-construction, unresolved names and slices (see `ledger/gap.md`). `summary.md` lists every gap, crash,
-and timeout (with its reason), plus the exclusion ledger, so gaps can be looked
+`GAP`. #2052 then kept small int types at their declared width instead of
+rounding them up, which fixed many overflow results (46.7% → 49.8%). What
+remains is spread across many smaller causes, led by contract construction,
+unresolved names and slices (see `ledger/gap.md`). `summary.md` lists every
+gap, crash, and timeout (with its reason), plus the exclusion ledger, so gaps can be looked
 at directly.
 
 > **Note.** `FILTERED` is the exclusion step that used to be the "next phase":
@@ -290,7 +292,7 @@ whose failure is a missing `import` (a `file not found` — sorobench feeds sola
 one source at a time) are grouped under a single **harness** cause and flagged, so
 they never inflate the real solang list. The result lands in `ledger/gap.md`
 (a "major gaps" table + the files under each cause) and the top causes print to
-the console. Today: 290 GAP files → 81 solang root causes + 15 multi-file-import
+the console. Today: 278 GAP files → 85 solang root causes + 15 multi-file-import
 files; the biggest is *"contract construction is not supported for target
 soroban"* (37 files).
 
