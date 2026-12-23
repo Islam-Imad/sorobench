@@ -7,68 +7,68 @@
 
 ## Headline
 
-Of **1238** candidates (1503 − 238 filtered − 27 housekeeping), **616 (49.8%)** pass; **421** gaps (mismatch/trap + non-filtered compile-fail) — solang's TODO list; **135** crashes and **3** timeouts (solang should reject cleanly / not hang).
+Of **1239** candidates (1503 − 237 filtered − 27 housekeeping), **615 (49.6%)** pass; **410** gaps (mismatch/trap + non-filtered compile-fail) — solang's TODO list; **148** crashes and **3** timeouts (solang should reject cleanly / not hang).
 
-**238** tests excluded (EVM-only, Soroban platform can't express — see the exclusion ledger below).
+**237** tests excluded (EVM-only, Soroban platform can't express — see the exclusion ledger below).
 
-Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nofaithful/unsupported).
+Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nofaithful/unsupported).
 
 ## Buckets (file-level)
 
 | bucket | files | % |
 |---|---:|---:|
-| PASS_ALL | 546 | 36.3% |
-| PASS_SOME | 70 | 4.7% |
-| HAS_FAIL | 143 | 9.5% |
+| PASS_ALL | 544 | 36.2% |
+| PASS_SOME | 71 | 4.7% |
+| HAS_FAIL | 137 | 9.1% |
 | ONLY_OTHER | 62 | 4.1% |
-| GAP | 278 | 18.5% |
-| FILTERED | 238 | 15.8% |
+| GAP | 273 | 18.2% |
+| FILTERED | 237 | 15.8% |
 | UNSUPPORTED | 1 | 0.1% |
 | NO_BLOCK | 27 | 1.8% |
-| CRASH | 135 | 9.0% |
+| CRASH | 148 | 9.8% |
 | TIMEOUT | 3 | 0.2% |
 
 ## By directory
 
 | dir | files | pass_all | pass_some | has_fail | gap | filtered | other |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| (root) | 23 | 7 | 2 | 3 | 2 | 2 | 7 |
-| abiEncoderV1 | 30 | 8 | 1 | 14 | 2 | 4 | 1 |
-| abiEncoderV2 | 62 | 6 | 5 | 31 | 6 | 8 | 6 |
-| abiencodedecode | 19 | 3 | 0 | 6 | 6 | 1 | 3 |
+| (root) | 23 | 7 | 2 | 3 | 1 | 2 | 8 |
+| abiEncoderV1 | 30 | 8 | 1 | 13 | 4 | 4 | 0 |
+| abiEncoderV2 | 62 | 6 | 5 | 31 | 4 | 8 | 8 |
+| abiencodedecode | 19 | 3 | 0 | 4 | 11 | 1 | 0 |
 | accessor | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | arithmetics | 13 | 8 | 0 | 1 | 1 | 1 | 2 |
-| array | 227 | 116 | 14 | 11 | 52 | 17 | 17 |
+| array | 227 | 117 | 14 | 10 | 48 | 17 | 21 |
 | asmForLoop | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
-| builtinFunctions | 21 | 6 | 0 | 10 | 0 | 4 | 1 |
+| builtinFunctions | 21 | 5 | 0 | 8 | 3 | 4 | 1 |
 | calldata | 24 | 11 | 0 | 6 | 3 | 0 | 4 |
 | cleanup | 16 | 4 | 0 | 5 | 4 | 3 | 0 |
 | constantEvaluator | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
 | constants | 10 | 3 | 1 | 0 | 3 | 2 | 1 |
-| constructor | 22 | 1 | 4 | 1 | 6 | 1 | 9 |
+| constructor | 22 | 1 | 4 | 1 | 2 | 1 | 13 |
 | conversions | 2 | 1 | 0 | 0 | 0 | 0 | 1 |
 | deployedCodeExclusion | 12 | 0 | 0 | 0 | 3 | 7 | 2 |
 | ecrecover | 5 | 0 | 0 | 0 | 0 | 5 | 0 |
-| enums | 11 | 6 | 1 | 1 | 0 | 1 | 2 |
+| enums | 11 | 8 | 1 | 2 | 0 | 0 | 0 |
 | errors | 12 | 11 | 0 | 0 | 1 | 0 | 0 |
-| events | 41 | 17 | 3 | 2 | 4 | 8 | 7 |
+| events | 41 | 19 | 3 | 2 | 2 | 8 | 7 |
 | exponentiation | 3 | 0 | 0 | 0 | 1 | 2 | 0 |
 | expressions | 19 | 13 | 0 | 0 | 5 | 1 | 0 |
 | externalContracts | 14 | 0 | 0 | 0 | 5 | 3 | 6 |
 | externalSource | 31 | 0 | 0 | 0 | 10 | 0 | 21 |
-| fallback | 11 | 0 | 0 | 2 | 8 | 0 | 1 |
-| freeFunctions | 9 | 7 | 1 | 0 | 1 | 0 | 0 |
-| functionCall | 58 | 18 | 4 | 4 | 14 | 7 | 11 |
-| functionSelector | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| functionTypes | 31 | 5 | 0 | 1 | 12 | 2 | 11 |
+| fallback | 11 | 0 | 0 | 2 | 7 | 0 | 2 |
+| freeFunctions | 9 | 7 | 1 | 0 | 0 | 0 | 1 |
+| functionCall | 58 | 18 | 4 | 2 | 10 | 9 | 15 |
+| functionSelector | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| functionTypes | 31 | 2 | 0 | 0 | 16 | 2 | 11 |
 | getters | 12 | 6 | 0 | 0 | 6 | 0 | 0 |
 | immutable | 17 | 10 | 1 | 1 | 2 | 1 | 2 |
-| inheritance | 25 | 11 | 1 | 1 | 9 | 0 | 3 |
-| inlineAssembly | 54 | 8 | 0 | 2 | 0 | 42 | 2 |
+| inheritance | 25 | 11 | 1 | 1 | 5 | 0 | 7 |
+| inlineAssembly | 54 | 6 | 0 | 2 | 0 | 44 | 2 |
 | integer | 5 | 3 | 0 | 0 | 2 | 0 | 0 |
-| interfaceID | 6 | 4 | 0 | 0 | 2 | 0 | 0 |
-| isoltestTesting | 10 | 1 | 1 | 0 | 1 | 0 | 7 |
-| libraries | 62 | 20 | 11 | 1 | 8 | 10 | 12 |
+| interfaceID | 6 | 2 | 0 | 0 | 4 | 0 | 0 |
+| isoltestTesting | 10 | 1 | 1 | 0 | 0 | 0 | 8 |
+| libraries | 62 | 20 | 11 | 1 | 5 | 10 | 15 |
 | literals | 11 | 8 | 0 | 2 | 0 | 0 | 1 |
 | memoryManagement | 5 | 2 | 0 | 0 | 0 | 3 | 0 |
 | metaTypes | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -78,29 +78,29 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 | optimizer | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | payable | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | receive | 3 | 0 | 0 | 1 | 0 | 0 | 2 |
-| revertStrings | 24 | 4 | 1 | 3 | 4 | 1 | 11 |
-| reverts | 10 | 3 | 0 | 0 | 0 | 7 | 0 |
+| revertStrings | 24 | 4 | 1 | 3 | 3 | 1 | 12 |
+| reverts | 10 | 4 | 0 | 3 | 0 | 3 | 0 |
 | salted_create | 3 | 0 | 0 | 0 | 2 | 0 | 1 |
 | shanghai | 2 | 1 | 0 | 0 | 0 | 1 | 0 |
-| smoke | 10 | 4 | 2 | 0 | 2 | 2 | 0 |
-| specialFunctions | 3 | 1 | 0 | 1 | 1 | 0 | 0 |
-| state | 19 | 0 | 0 | 3 | 0 | 14 | 2 |
+| smoke | 10 | 4 | 2 | 0 | 1 | 2 | 1 |
+| specialFunctions | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
+| state | 19 | 0 | 0 | 2 | 1 | 14 | 2 |
 | statements | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | storage | 18 | 9 | 1 | 1 | 3 | 0 | 4 |
 | strings | 13 | 11 | 0 | 1 | 1 | 0 | 0 |
-| structs | 72 | 40 | 4 | 7 | 8 | 5 | 8 |
-| tryCatch | 19 | 0 | 0 | 0 | 5 | 6 | 8 |
-| types | 35 | 20 | 2 | 3 | 5 | 0 | 5 |
+| structs | 72 | 40 | 5 | 7 | 8 | 5 | 7 |
+| tryCatch | 19 | 0 | 0 | 0 | 13 | 6 | 0 |
+| types | 35 | 20 | 2 | 4 | 6 | 0 | 3 |
 | underscore | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | uninitializedFunctionPointer | 6 | 0 | 0 | 0 | 0 | 2 | 4 |
-| userDefinedValueType | 30 | 1 | 3 | 1 | 5 | 10 | 10 |
-| using | 15 | 6 | 2 | 2 | 3 | 0 | 2 |
+| userDefinedValueType | 30 | 1 | 3 | 1 | 6 | 10 | 9 |
+| using | 15 | 6 | 2 | 2 | 2 | 0 | 3 |
 | variables | 9 | 5 | 0 | 1 | 2 | 0 | 1 |
-| various | 63 | 17 | 1 | 2 | 24 | 13 | 6 |
-| viaYul | 91 | 46 | 2 | 4 | 10 | 20 | 9 |
+| various | 63 | 17 | 1 | 3 | 18 | 13 | 11 |
+| viaYul | 91 | 47 | 2 | 3 | 12 | 20 | 7 |
 | virtualFunctions | 6 | 2 | 1 | 0 | 1 | 0 | 2 |
 
-## Failures (mismatch / trap) — 143 file(s)
+## Failures (mismatch / trap) — 137 file(s)
 
 - `abiEncoderV1/abi_decode_dynamic_array.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `abiEncoderV1/abi_decode_static_array.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
@@ -108,7 +108,6 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `abiEncoderV1/abi_decode_trivial.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `abiEncoderV1/abi_decode_v2_calldata.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `abiEncoderV1/abi_encode.sol` — MISMATCH `f1()`: expected [Bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2])], got Bytes([4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0]) [warning: l…
-- `abiEncoderV1/abi_encode_call.sol` — TRAP `f()`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `abiEncoderV1/abi_encode_rational.sol` — MISMATCH `f()`: expected [Bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 254])], got Byte…
 - `abiEncoderV1/calldata_arrays_too_large.sol` — NO-REVERT `f(uint256,uint256[],uint256)`: returned Int(7) instead of reverting
 - `abiEncoderV1/enums.sol` — TRAP `f(uint8)`: Error(Context, InvalidAction)
@@ -151,8 +150,6 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `abiencodedecode/abi_decode_simple.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `abiencodedecode/abi_decode_simple_storage.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `abiencodedecode/abi_encode_empty_string_v1.sol` — MISMATCH `f()`: expected [Bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), Bytes([])], got [Bytes([74, 0, 0, 0, 0, 0, 0, 0]), Bytes([74, 0, 0, 0, 2…
-- `abiencodedecode/abi_encode_with_signature.sol` — TRAP `f0()`: Error(Context, InvalidAction); log: VM call trapped with HostError, f0, Error(Value, InvalidInput)
-- `abiencodedecode/abi_encode_with_signaturev2.sol` — TRAP `f0()`: Error(Context, InvalidAction); log: VM call trapped with HostError, f0, Error(Value, InvalidInput)
 - `arithmetics/checked_add_v1.sol` — TRAP `f(uint16,uint16)`: Error(Context, InvalidAction)
 - `array/copying/array_copy_including_array.sol` — TRAP `clear()`: Error(Context, InvalidAction); log: VM call trapped with HostError, clear, Error(Value, InvalidInput)
 - `array/copying/array_of_struct_calldata_to_storage.sol` — TRAP `f((uint128,uint64,uint128)[])`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
@@ -162,71 +159,74 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `array/inline_array_storage_to_memory_conversion_strings.sol` — TRAP `f()`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(WasmVm, IndexBounds)
 - `array/memory.sol` — TRAP `i(uint256[4])`: Error(Context, InvalidAction); log: VM call trapped with HostError, i, Error(Context, InvalidAction)
 - `array/memory_arrays_of_various_sizes.sol` — TRAP `f(uint256,uint256)`: Error(Context, InvalidAction); log: runtime_error: array index out of bounds in test.sol:6:13-20 [warning: conversion truncates uint256 to uint32, as memory size is type uint32 on target Soroban]
-- … and 83 more
+- `array/push/array_push_nested_from_memory.sol` — TRAP `f()`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
+- `array/push/push_no_args_struct.sol` — TRAP `a(uint256)`: Error(Context, InvalidAction); log: VM call trapped with HostError, a, Error(Value, InvalidInput)
+- `builtinFunctions/iterated_keccak256_with_bytes.sol` — MISMATCH `foo()`: expected [Bytes([179, 56, 238, 252, 226, 6, 249, 245, 123, 131, 170, 115, 141, 238, 205, 83, 38, 220, 75, 114, 221, 129, 238, 106, 124, 98, 26, 111, 172, 183, 172, 220])], got Bytes([27, 116, 164, 11, 240, 153, 249, 24, 238, 239, 3, 139, 250, 166, 207, 146, 153, 62, 173, 181, 108, …
+- … and 77 more
 
-## Crashes (isolated in a subprocess) — 135 file(s)
+## Crashes (isolated in a subprocess) — 148 file(s)
 
-- `abiEncoderV1/abi_encode_empty_string.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
+- `abiEncoderV2/abi_encode_v2_in_function_inherited_in_v1_contract.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `abiEncoderV2/abi_encode_v2_in_modifier_used_in_v1_contract.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `abiEncoderV2/calldata_array.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `abiEncoderV2/calldata_array_dynamic_static_dynamic.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
-- `abiEncoderV2/calldata_array_static_index_access.sol` — solang panicked mid-compile (ICE): type 'uint256[3]' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `abiEncoderV2/struct/validation_function_type_inside_struct.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:347:14)
-- `abiencodedecode/abi_encode_call_special_args.sol` — solang panicked mid-compile (ICE): Found IntValue(IntValue { int_value: Value { name: "", address: 0x…, is_const: true, is_null: false, is_undef: false, llvm_value: "i32 452539777", llvm_type: "i32" } }) but expected PointerValue variant (at inkwell-0.5.0/src/values/enums.rs:325:13)
-- `abiencodedecode/abi_encode_with_selector.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `abiencodedecode/abi_encode_with_selectorv2.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
+- `abiEncoderV2/calldata_array_static_index_access.sol` — solang panicked mid-compile (ICE): type 'uint256[3]' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `abiEncoderV2/struct/validation_function_type_inside_struct.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:369:14)
 - `arithmetics/addmod_mulmod.sol` — killed by signal 6: sorobench: llvm/lib/Transforms/Utils/InlineFunction.cpp:2823: llvm::InlineResult llvm::InlineFunction(llvm::CallBase&, llvm::InlineFunctionInfo&, bool, llvm::AAResults*, bool, llvm::Function*): Assertion `RI->getReturnValue()->getType() == PHI->getType() && "Ret value not consist…
 - `arithmetics/addmod_mulmod_zero.sol` — killed by signal 6: sorobench: llvm/lib/Transforms/Utils/InlineFunction.cpp:2823: llvm::InlineResult llvm::InlineFunction(llvm::CallBase&, llvm::InlineFunctionInfo&, bool, llvm::AAResults*, bool, llvm::Function*): Assertion `RI->getReturnValue()->getType() == PHI->getType() && "Ret value not consist…
 - `array/array_storage_push_empty_length_address.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
 - `array/bytes_length_member.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
-- `array/calldata_array_two_dimensional.sol` — solang panicked mid-compile (ICE): function name "test_uint256ArrayArray2_uint256_uint256" exceeds limit (at solang/src/emit/soroban/mod.rs:449:41)
-- `array/calldata_array_two_dimensional_1.sol` — solang panicked mid-compile (ICE): function name "test_uint256ArrayArray_uint256_uint256" exceeds limit (at solang/src/emit/soroban/mod.rs:449:41)
+- `array/calldata_array_two_dimensional.sol` — solang panicked mid-compile (ICE): function name "test_uint256ArrayArray2_uint256_uint256" exceeds limit (at solang/src/emit/soroban/mod.rs:451:41)
+- `array/calldata_array_two_dimensional_1.sol` — solang panicked mid-compile (ICE): function name "test_uint256ArrayArray_uint256_uint256" exceeds limit (at solang/src/emit/soroban/mod.rs:451:41)
 - `array/copying/array_of_structs_containing_arrays_memory_to_storage.sol` — solang panicked mid-compile (ICE): storage subscript is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `array/copying/bytes_inside_mappings.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
+- `array/copying/calldata_1d_array_into_2d_memory_array_element.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `array/copying/copy_removes_bytes_data.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
+- `array/copying/copying_bytes_multiassign.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `array/copying/nested_array_element_calldata_to_storage.sol` — solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1441:18)
 - `array/copying/nested_array_element_memory_to_storage.sol` — solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1441:18)
 - `array/delete/bytes_delete_element.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
 - `array/delete/delete_removes_bytes_data.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `array/delete/memory_arrays_delete.sol` — killed by signal 6: sorobench: llvm/lib/IR/Value.cpp:502: void llvm::Value::doRAUW(llvm::Value*, llvm::Value::ReplaceMetadataUses): Assertion `New && "Value::replaceAllUsesWith(<null>) is invalid!"' failed.
+- `array/fixed_arrays_as_return_type.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `array/fixed_arrays_in_storage.sol` — killed by signal 9
-- `builtinFunctions/keccak256_packed_complex_types.sol` — solang panicked mid-compile (ICE): type 'function() external returns (bytes32,bytes32,bytes32)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `calldata/calldata_array_access.sol` — solang panicked mid-compile (ICE): function name "f_uint256ArrayArray_uint256_uint256" exceeds limit (at solang/src/emit/soroban/mod.rs:449:41)
-- `calldata/calldata_internal_function_pointer.sol` — solang panicked mid-compile (ICE): type 'function(bytes) internal returns (bytes1)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `constructor/constructor_function_argument.sol` — solang panicked mid-compile (ICE): type 'function() external returns (uint256)' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:347:14)
-- `constructor/constructor_function_complex.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
+- `array/reusing_memory.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `builtinFunctions/keccak256_packed_complex_types.sol` — solang panicked mid-compile (ICE): type 'function() external returns (bytes32,bytes32,bytes32)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `calldata/calldata_array_access.sol` — solang panicked mid-compile (ICE): function name "f_uint256ArrayArray_uint256_uint256" exceeds limit (at solang/src/emit/soroban/mod.rs:451:41)
+- `calldata/calldata_internal_function_pointer.sol` — solang panicked mid-compile (ICE): type 'function(bytes) internal returns (bytes1)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/arrays_in_constructors.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/bytes_in_constructors_packer.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/constructor_arguments_internal.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/constructor_function_complex.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/evm_exceptions_in_constructor_call_fail.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `constructor/functions_called_by_constructor_through_dispatch.sol` — solang panicked mid-compile (ICE): called `Option::unwrap()` on a `None` value (at solang/src/emit/instructions.rs:747:18)
+- `constructor/no_callvalue_check.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `constructor/order_of_evaluation.sol` — solang panicked mid-compile (ICE): expr should not be in cfg: Poison (at solang/src/codegen/optimize/constant_folding.rs:671:14)
-- `constructor/store_function_in_constructor.sol` — solang panicked mid-compile (ICE): type 'function(uint256) internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `constructor/store_function_in_constructor_packed.sol` — solang panicked mid-compile (ICE): type 'function(uint16) internal returns (uint16)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `constructor/store_internal_unused_function_in_constructor.sol` — solang panicked mid-compile (ICE): type 'function() internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `constructor/store_internal_unused_library_function_in_constructor.sol` — solang panicked mid-compile (ICE): type 'function() internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
+- `constructor/store_function_in_constructor.sol` — solang panicked mid-compile (ICE): type 'function(uint256) internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/store_function_in_constructor_packed.sol` — solang panicked mid-compile (ICE): type 'function(uint16) internal returns (uint16)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/store_internal_unused_function_in_constructor.sol` — solang panicked mid-compile (ICE): type 'function() internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `constructor/store_internal_unused_library_function_in_constructor.sol` — solang panicked mid-compile (ICE): type 'function() internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `constructor_inheritance_init_order_3_legacy.sol` — solang panicked mid-compile (ICE): expr should not be in cfg: Poison (at solang/src/codegen/optimize/constant_folding.rs:671:14)
 - `constructor_inheritance_init_order_3_viaIR.sol` — solang panicked mid-compile (ICE): expr should not be in cfg: Poison (at solang/src/codegen/optimize/constant_folding.rs:671:14)
-- `conversions/function_type_array_to_storage.sol` — solang panicked mid-compile (ICE): type 'function() external returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `deployedCodeExclusion/library_function_deployed.sol` — solang panicked mid-compile (ICE): type 'function() internal pure returns (bytes)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `deployedCodeExclusion/static_base_function_deployed.sol` — solang panicked mid-compile (ICE): type 'function() internal pure returns (bytes)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `enums/enum_explicit_overflow.sol` — solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/codegen/optimize/constant_folding.rs:730:14)
-- `enums/enum_explicit_overflow_homestead.sol` — solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/codegen/optimize/constant_folding.rs:730:14)
+- `conversions/function_type_array_to_storage.sol` — solang panicked mid-compile (ICE): type 'function() external returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `deployedCodeExclusion/library_function_deployed.sol` — solang panicked mid-compile (ICE): type 'function() internal pure returns (bytes)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `deployedCodeExclusion/static_base_function_deployed.sol` — solang panicked mid-compile (ICE): type 'function() internal pure returns (bytes)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `events/event_constructor.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `events/event_emit_via_interface.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
-- `events/event_indexed_function.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `events/event_indexed_function2.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
+- `events/event_indexed_function.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `events/event_indexed_function2.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `events/event_really_lots_of_data.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `events/event_selector.sol` — killed by signal 6: sorobench: llvm/lib/IR/Type.cpp:314: static llvm::IntegerType* llvm::IntegerType::get(llvm::LLVMContext&, unsigned int): Assertion `NumBits >= MIN_INT_BITS && "bitwidth too small"' failed.
 - `events/event_selector_file_level.sol` — killed by signal 6: sorobench: llvm/lib/IR/Type.cpp:314: static llvm::IntegerType* llvm::IntegerType::get(llvm::LLVMContext&, unsigned int): Assertion `NumBits >= MIN_INT_BITS && "bitwidth too small"' failed.
+- `fallback/call_forward_bytes.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `freeFunctions/new_operator.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `functionCall/bare_call_no_returndatacopy.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
 - `functionCall/call_attached_library_function_on_function.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:631: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(Args.size() == FTy->getNumParams() || (FTy->isVarArg() …
 - `functionCall/call_function_returning_nothing_via_pointer.sol` — solang panicked mid-compile (ICE): called `Option::unwrap()` on a `None` value (at solang/src/emit/instructions.rs:747:18)
 - `functionCall/call_internal_function_via_expression.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:631: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(Args.size() == FTy->getNumParams() || (FTy->isVarArg() …
 - `functionCall/calling_nonexisting_contract_throws.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
-- `functionCall/calling_uninitialized_function.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `functionCall/external_call_to_nonexisting.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
-- `functionCall/external_call_to_nonexisting_debugstrings.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
-- `functionCall/member_accessors.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
-- `functionCall/send_zero_ether.sol` — solang panicked mid-compile (ICE): Builtin should not be in the cfg (at solang/src/codegen/mod.rs:2009:18)
-- `functionTypes/call_to_zero_initialized_function_type_ir.sol` — solang panicked mid-compile (ICE): type 'function(uint256) external returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- `functionTypes/call_to_zero_initialized_function_type_legacy.sol` — solang panicked mid-compile (ICE): type 'function(uint256) external returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
-- … and 75 more
+- `functionCall/calling_uninitialized_function.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- … and 88 more
 
 ## Timeouts — 3 file(s)
 
@@ -234,20 +234,25 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `array/array_storage_push_empty.sol` — exceeded 10s
 - `array/array_storage_push_pop.sol` — exceeded 10s
 
-## Gaps — clean compile-fail, portable source (solang TODO) — 278 file(s)
+## Gaps — clean compile-fail, portable source (solang TODO) — 273 file(s)
 
+- `abiEncoderV1/abi_encode_call.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'
 - `abiEncoderV1/abi_encode_calldata_slice.sol` — solang: slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet
+- `abiEncoderV1/abi_encode_empty_string.sol` — solang: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.enco…
 - `abiEncoderV1/decode_slice.sol` — solang: slice not supported yet [warning: declaration of 'f' shadows function]
 - `abiEncoderV2/abi_encode_calldata_slice.sol` — solang: slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet
-- `abiEncoderV2/abi_encode_v2_in_function_inherited_in_v1_contract.sol` — solang: contract construction is not supported for target soroban [warning: function declared 'view' can be declared 'pure']
-- `abiEncoderV2/abi_encode_v2_in_modifier_used_in_v1_contract.sol` — solang: contract construction is not supported for target soroban [warning: function declared 'view' can be declared 'pure']
 - `abiEncoderV2/calldata_array_function_types.sol` — solang: conversion from function() external returns (uint256)[] to function() external returns (uint256)[] not possible; conversion from function() external returns (uint256)[] to function() external returns (uint256)[] not possible
 - `abiEncoderV2/calldata_array_static_dynamic_static.sol` — solang: conversion from uint8[1][] to uint8 not possible; conversion from uint8[1][] to uint8 not possible; conversion from uint256[2][] to uint256 not possible; conversion from uint256[2][] to uint256 not possible
 - `abiEncoderV2/struct/struct_function.sol` — solang: method 'f' does not exist
 - `abiencodedecode/abi_encode_call.sol` — solang: 'length' not found; new cannot allocate type 'usertype C.UnsignedNumber'
-- `abiencodedecode/abi_encode_call_is_consistent.sol` — solang: variable cannot be declared external; 'fPointer' not found; first argument should be function, got 'function(uint256,string) external'; first argument should be function, got 'function(uint256,string) external'
+- `abiencodedecode/abi_encode_call_is_consistent.sol` — solang: variable cannot be declared external; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions…
 - `abiencodedecode/abi_encode_call_memory.sol` — solang: conversion from function() external to function() external not possible
+- `abiencodedecode/abi_encode_call_special_args.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.en…
 - `abiencodedecode/abi_encode_call_uint_bytes.sol` — solang: slice not supported yet
+- `abiencodedecode/abi_encode_with_selector.sol` — solang: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.enco…
+- `abiencodedecode/abi_encode_with_selectorv2.sol` — solang: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.enco…
+- `abiencodedecode/abi_encode_with_signature.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.en…
+- `abiencodedecode/abi_encode_with_signaturev2.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.en…
 - `abiencodedecode/contract_array.sol` — solang: new cannot construct array of 'contract C'
 - `abiencodedecode/contract_array_v2.sol` — solang: new cannot construct array of 'contract C'
 - `arithmetics/signed_mod.sol` — solang: value 57896044618658097711785492504343953926634992332820282019728792003956564819968 does not fit into type int256.; value 57896044618658097711785492504343953926634992332820282019728792003956564819968 does not fit into type int256.
@@ -274,17 +279,14 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `array/copying/array_nested_memory_to_storage.sol` — solang: conversion from uint256[2][] to uint256[4][] not possible; conversion from uint256[2][2] to uint256[2][3] not possible; conversion from uint256[2][3] to uint256[][] not possible
 - `array/copying/array_of_function_external_storage_to_storage_dynamic.sol` — solang: conversion from function() external[] to function() external[] not possible; conversion from function() external[] to function() external[] not possible; conversion from function() internal[] to function() internal[] not possible
 - `array/copying/array_of_function_external_storage_to_storage_dynamic_different_mutability.sol` — solang: conversion from function() external[] to function() external[] not possible; conversion from function() external[] to function() external[] not possible; conversion from function() internal[] to function() internal[] not possible
-- `array/copying/calldata_1d_array_into_2d_memory_array_element.sol` — solang: contract construction is not supported for target soroban
 - `array/copying/calldata_to_storage_different_base.sol` — solang: conversion from bytes8[] to bytes10[] not possible
 - `array/copying/cleanup_during_multi_element_per_slot_copy.sol` — solang: expected 'uint32[] storage', found integer
 - `array/copying/copy_byte_array_in_struct_to_storage.sol` — solang: Variable 'x' is undefined
 - `array/copying/copy_function_internal_storage_array.sol` — solang: conversion from function() internal returns (uint256)[] to function() internal returns (uint256)[] not possible
 - `array/copying/copy_internal_function_array_to_storage.sol` — solang: conversion from function() internal returns (uint256)[20] to function() internal returns (uint256)[20] not possible
-- `array/copying/copying_bytes_multiassign.sol` — solang: contract construction is not supported for target soroban
 - `array/copying/function_type_array_to_storage.sol` — solang: conversion from function() external[] to function() external[] not possible; conversion from function() external[] to function() external[] not possible; conversion from function() external[] to function() external[] not possible; conversion from function() external[] to function() external[…
 - `array/copying/memory_to_storage_different_base.sol` — solang: conversion from bytes4[] to bytes10[] not possible
 - `array/copying/nested_array_element_storage_to_storage.sol` — solang: conversion from uint8[2][] to uint8[][] not possible
-- `array/fixed_arrays_as_return_type.sol` — solang: contract construction is not supported for target soroban
 - `array/function_array_cross_calls.sol` — solang: conversion from function() external returns (function() external returns (uint256))[] to function() external returns (function() external returns (uint256))[] not possible
 - `array/function_memory_array.sol` — solang: conversion from function(uint256) internal returns (uint256)[] to function(uint256) internal returns (uint256)[] not possible
 - `array/indexAccess/bytes_index_access.sol` — solang: implicit conversion to uint256 from bytes1 not allowed; expression of type bytes1 not allowed
@@ -294,11 +296,9 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `array/pop/array_pop_isolated.sol` — solang: 'pop' not found
 - `array/pop/byte_array_pop_isolated.sol` — solang: 'pop' not found
 - `array/push/push_no_args_1d.sol` — solang: expression is not assignable
-- `array/push/push_no_args_2d.sol` — solang: expression is not assignable
-- `array/push/push_no_args_bytes.sol` — solang: expression is not assignable
-- … and 218 more
+- … and 213 more
 
-## Exclusion ledger — filtered (EVM-only, platform can't express) — 238 file(s)
+## Exclusion ledger — filtered (EVM-only, platform can't express) — 237 file(s)
 
 - `abiEncoderV1/cleanup/cleanup.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): Found IntValue(IntValue { int_value: Value { name: "", address: 0x…, is_const: false, is_null: false, is_undef: false, llvm_value: "i64 %2", llvm_type: "i64" } }) but expected the ArrayValue…
 - `abiEncoderV1/dynamic_memory_copy.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -357,7 +357,6 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `ecrecover/failing_ecrecover_invalid_input.sol` — ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
 - `ecrecover/failing_ecrecover_invalid_input_asm.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `ecrecover/failing_ecrecover_invalid_input_proper.sol` — ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
-- `enums/invalid_enum_logged.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/codegen/optimize/constant_folding.rs:730:14)
 - `events/event.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_anonymous_with_signature_collision.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_anonymous_with_signature_collision2.sol` — msg.value: msg.value — offered by solang but no Soroban concept
@@ -374,6 +373,8 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `externalContracts/snark.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `functionCall/calling_uninitialized_function_in_detail.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `functionCall/calling_uninitialized_function_through_array.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
+- `functionCall/delegatecall_return_value.sol` — .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
+- `functionCall/delegatecall_return_value_pre_byzantium.sol` — .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
 - `functionCall/precompile_extcodesize_check.sol` — .staticcall: .staticcall — EVM-only construct, no Soroban mapping
 - `functionCall/return_size_bigger_than_expected.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `functionCall/return_size_shorter_than_expected.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -381,7 +382,7 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `functionCall/value_test.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `functionTypes/comparison_operator_for_external_function_cleans_dirty_bits.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `functionTypes/inline_array_with_value_call_option.sol` — msg.value: msg.value — offered by solang but no Soroban concept; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/sema/mutability.rs:437:18)
-- `immutable/immutable_signed.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:817:14)
+- `immutable/immutable_signed.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `inlineAssembly/basefee_berlin_function.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `inlineAssembly/calldata_array_assign_dynamic.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/calldata_array_assign_static.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code: Cannot assign to this expression (at solang/src/codegen/yul/statements.rs:380:13)
@@ -396,6 +397,8 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `inlineAssembly/constant_access.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/constant_access_referencing.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/difficulty.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
+- `inlineAssembly/external_function_pointer_selector.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
+- `inlineAssembly/external_function_pointer_selector_assignment.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/inline_assembly_embedded_function_call.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `inlineAssembly/inline_assembly_for.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `inlineAssembly/inline_assembly_for2.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -457,10 +460,6 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `optimizer/shift_bytes.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `payable/no_nonpayable_circumvention_by_modifier.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `revertStrings/invalid_abi_decoding_memory_v1.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `reverts/invalid_enum_as_external_arg.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/codegen/optimize/constant_folding.rs:730:14)
-- `reverts/invalid_enum_as_external_ret.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/codegen/optimize/constant_folding.rs:730:14)
-- `reverts/invalid_enum_compared.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/codegen/optimize/constant_folding.rs:730:14)
-- `reverts/invalid_enum_stored.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/codegen/optimize/constant_folding.rs:730:14)
 - `reverts/invalid_instruction.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `reverts/revert.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `reverts/revert_return_area.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -492,13 +491,14 @@ Call-level across ran files: **2098 pass**, **492 fail**, 418 other (skipped/nof
 - `tryCatch/malformed_panic_2.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `tryCatch/malformed_panic_3.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `tryCatch/malformed_panic_4.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `uninitializedFunctionPointer/uninitialized_internal_storage_function_legacy.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:347:14)
-- `uninitializedFunctionPointer/uninitialized_internal_storage_function_via_yul.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:347:14)
+- `uninitializedFunctionPointer/uninitialized_internal_storage_function_legacy.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:369:14)
+- `uninitializedFunctionPointer/uninitialized_internal_storage_function_via_yul.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:369:14)
 - `unused_store_storage_removal_bug.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `userDefinedValueType/assembly_access_bytes2_abicoder_v1.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): assertion `left == right` failed   left: 32  right: 2 (at solang/src/emit/expression.rs:2847:13)
 - `userDefinedValueType/assembly_access_bytes2_abicoder_v2.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): assertion `left == right` failed   left: 32  right: 2 (at solang/src/emit/expression.rs:2847:13)
 - `userDefinedValueType/cleanup.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `userDefinedValueType/cleanup_abicoderv1.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `userDefinedValueType/dirty_slot.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- … and 38 more
+- `userDefinedValueType/dirty_uint8_read.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
+- … and 37 more
 

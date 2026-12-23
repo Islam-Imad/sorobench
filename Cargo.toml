@@ -21,11 +21,11 @@ harness = ["filter", "decoder", "gaps", "dep:solang"]
 alloy-dyn-abi = { version = "0.8", optional = true }
 alloy-primitives = { version = "0.8", optional = true }
 
-solang = { git = "https://github.com/hyperledger-solang/solang", rev = "1faff9ba3d03dac63c514b2b89c5284171722c94", features = [
+solang = { git = "https://github.com/hyperledger-solang/solang", rev = "71d06ceba67251d3b04d9e9d60d6795c02f675ff", features = [
   "soroban",
 ], optional = true }
 
-solang-parser = { git = "https://github.com/hyperledger-solang/solang", rev = "1faff9ba3d03dac63c514b2b89c5284171722c94", optional = true }
+solang-parser = { git = "https://github.com/hyperledger-solang/solang", rev = "71d06ceba67251d3b04d9e9d60d6795c02f675ff", optional = true }
 
 soroban-sdk = { version = "23.0.0-rc.2.2", features = [
   "testutils",
