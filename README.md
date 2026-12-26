@@ -113,14 +113,14 @@ Two checks keep a decoder bug apart from a real solang bug:
 
 From the last full corpus run (`report/summary.md`, solc **v0.8.22**, 1503 tests,
 10s per test, release build), against upstream solang at
-[`71d06ce`](https://github.com/hyperledger-solang/solang/commit/71d06ceba67251d3b04d9e9d60d6795c02f675ff)
-(`main` after #2128):
+[`827c3f9`](https://github.com/hyperledger-solang/solang/commit/827c3f9742760172a08826f05a582679cc7c3ea2)
+(`main` after #2179):
 
 **Headline:** of **1239** candidates (1503 − 237 filtered − 27 housekeeping),
-**615 (49.6%)** pass; **410** gaps (a checked mismatch/trap, or a clean
-compile-fail on portable source) are solang's TODO list; **148** crashes and
+**617 (49.8%)** pass; **416** gaps (a checked mismatch/trap, or a clean
+compile-fail on portable source) are solang's TODO list; **140** crashes and
 **3** timeouts (solang should reject cleanly, not abort or hang). Call by call
-across the files that ran: **2088 pass**, **471 fail**, 420 other (skipped /
+across the files that ran: **2096 pass**, **463 fail**, 420 other (skipped /
 nofaithful / unsupported).
 
 **237** tests are excluded as EVM-only — a source-level AST scan (`src/filter.rs`)
@@ -132,15 +132,15 @@ File-level buckets:
 
 | bucket | files | % | meaning |
 |---|---:|---:|---|
-| `PASS_ALL` | 544 | 36.2% | every checked call passed |
+| `PASS_ALL` | 546 | 36.3% | every checked call passed |
 | `PASS_SOME` | 71 | 4.7% | passed, some calls skipped |
-| `HAS_FAIL` | 137 | 9.1% | a checked mismatch/trap: a real bug |
+| `HAS_FAIL` | 135 | 9.0% | a checked mismatch/trap: a real bug |
 | `ONLY_OTHER` | 62 | 4.1% | nothing checkable ran |
-| `GAP` | 273 | 18.2% | clean compile-fail on portable source: a solang gap |
+| `GAP` | 281 | 18.7% | clean compile-fail on portable source: a solang gap |
 | `FILTERED` | 237 | 15.8% | compile-fail using an EVM-only feature: excluded |
 | `UNSUPPORTED` | 1 | 0.1% | unsupported Soroban platform feature |
 | `NO_BLOCK` | 27 | 1.8% | no `// ----` expectations |
-| `CRASH` | 148 | 9.8% | uncatchable abort (caught by isolation) |
+| `CRASH` | 140 | 9.3% | uncatchable abort (caught by isolation) |
 | `TIMEOUT` | 3 | 0.2% | went over the per-test timeout |
 
 The `GAP` group used to be dominated by *"Soroban external functions can
@@ -151,7 +151,8 @@ clean errors or running tests (crashes 233 → 138), which moved some files into
 rounding them up, which fixed many overflow results (46.7% → 49.8%). Later
 `main` rejects function selectors on Soroban by design (#2180), and the 37
 contract-construction files now crash in the encoder instead of failing
-cleanly (49.6%, crashes 135 → 148). What remains in `GAP` is spread across many
+cleanly (49.6%, crashes 135 → 148). Later fixes turned 8 crashes into clean
+errors and 2 failing tests into passes (49.8%, crashes 140). What remains in `GAP` is spread across many
 smaller causes, led by unresolved names, slices and `try`/`catch` (see
 `ledger/gap.md`). `summary.md` lists every
 gap, crash, and timeout (with its reason), plus the exclusion ledger, so gaps can be looked
@@ -295,7 +296,7 @@ whose failure is a missing `import` (a `file not found` — sorobench feeds sola
 one source at a time) are grouped under a single **harness** cause and flagged, so
 they never inflate the real solang list. The result lands in `ledger/gap.md`
 (a "major gaps" table + the files under each cause) and the top causes print to
-the console. Today: 273 GAP files → 85 solang root causes + 15 multi-file-import
+the console. Today: 281 GAP files → 86 solang root causes + 15 multi-file-import
 files; the biggest is *"'X' not found"* (20 files).
 
 ### Your own tests: `custom_tests/`

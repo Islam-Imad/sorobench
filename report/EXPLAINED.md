@@ -1,6 +1,6 @@
 # sorobench — explained results
 
-1503 tests from the solc semantic test suite were compiled with Solang for Soroban and run. **615 of 1239 (49.6%) pass.** 237 tests are excluded because they rely on EVM-only features, and 27 have nothing to check.
+1503 tests from the solc semantic test suite were compiled with Solang for Soroban and run. **617 of 1239 (49.8%) pass.** 237 tests are excluded because they rely on EVM-only features, and 27 have nothing to check.
 
 Every failure below is matched against sorobench's explanation dictionary, which is grounded in Solang's own Soroban documentation. A failure nothing explains is listed under **review**; it is not assumed to be a bug.
 
@@ -8,10 +8,10 @@ Every failure below is matched against sorobench's explanation dictionary, which
 
 | category | files | meaning |
 |---|---:|---|
-| **bug** | 148 | Violates Solang's documented behaviour: compiler crashes and wrong results |
-| **review** | 113 | Not explained yet: needs a human to check it against the docs |
-| **soroban-gap** | 40 | Missing on Soroban, not documented, works on Solang's other targets |
-| **solang-gap** | 189 | Rejected by Solang on every target: a general Solang limitation |
+| **bug** | 140 | Violates Solang's documented behaviour: compiler crashes and wrong results |
+| **review** | 111 | Not explained yet: needs a human to check it against the docs |
+| **soroban-gap** | 47 | Missing on Soroban, not documented, works on Solang's other targets |
+| **solang-gap** | 190 | Rejected by Solang on every target: a general Solang limitation |
 | **documented-unsupported** | 23 | Solang's docs list the feature as not supported on Soroban |
 | **documented-difference** | 27 | Solang's docs describe this behaviour as intended on Soroban |
 | **evm-only** | 254 | Relies on an EVM concept that Soroban does not have |
@@ -27,30 +27,29 @@ A file with more than one kind of failure is counted in each of its categories.
 | 2 | [Unsupported builtin crashes Soroban codegen](#panic-unsupported-builtin) | bug | 23 |
 | 3 | [LLVM assertion: call with the wrong argument types](#llvm-assert-call) | bug | 19 |
 | 4 | [Other compiler crashes](#crash-other) | bug | 12 |
-| 5 | [Other LLVM assertion failures](#llvm-assert-other) | bug | 8 |
-| 6 | [Stack overflow on recursive struct types](#stack-overflow) | bug | 6 |
-| 7 | [Overloaded function names exceed Soroban's symbol length](#symbol-too-long) | bug | 5 |
-| 8 | [Crash in constant folding](#constant-folding) | bug | 3 |
-| 9 | [LLVM value-kind confusion (integer where a pointer is expected)](#llvm-value-kind) | bug | 1 |
-| 10 | [Contract fails while being deployed](#deployment-failed) | review | 10 |
-| 11 | [Hashes differ (input built with `abi.encodePacked`)](#hash-of-encode-packed) | review | 9 |
-| 12 | [Out-of-range enum values are accepted](#enum-range-not-checked) | review | 5 |
-| 13 | [Timed out (over 10 s)](#timeout) | review | 3 |
-| 14 | [Rejected on Soroban only (not yet explained)](#soroban-only-rejection) | soroban-gap | 40 |
-| 15 | [Rejected by Solang on every target](#solang-language-gap) | solang-gap | 189 |
-| 16 | [Native value transfer (`{value: …}`, `.balance`, `.transfer`)](#value-transfer-uint512) | documented-unsupported | 12 |
-| 17 | [Public getters for struct state variables](#struct-public-getter) | documented-unsupported | 11 |
-| 18 | [`abi.encode` returns Soroban handles, not ABI bytes](#abi-encode-handles) | documented-difference | 22 |
-| 19 | [`abi.decode` of bytes from outside the contract](#abi-decode-external-bytes) | documented-difference | 5 |
-| 20 | [EVM-only test that also crashes the compiler](#evm-only-also-crashed) | evm-only | 148 |
-| 21 | [EVM-only feature](#evm-only) | evm-only | 89 |
-| 22 | [Malformed or raw EVM calldata](#evm-calldata-shape) | evm-only | 8 |
-| 23 | [Ethereum address literals](#eth-address-literal) | evm-only | 4 |
-| 24 | [Fallback and receive functions](#evm-fallback-receive) | evm-only | 3 |
-| 25 | [Reading contract bytecode (`address.code`)](#address-code) | evm-only | 2 |
-| 26 | [Tests that import files from outside the test](#external-source-files) | tool | 15 |
-| 27 | [Block number / timestamp start at 0 in sorobench](#test-env-block) | tool | 2 |
-| 28 | [Not runnable by sorobench](#tool-unsupported) | tool | 1 |
+| 5 | [Other LLVM assertion failures](#llvm-assert-other) | bug | 6 |
+| 6 | [Overloaded function names exceed Soroban's symbol length](#symbol-too-long) | bug | 5 |
+| 7 | [Crash in constant folding](#constant-folding) | bug | 3 |
+| 8 | [LLVM value-kind confusion (integer where a pointer is expected)](#llvm-value-kind) | bug | 1 |
+| 9 | [Hashes differ (input built with `abi.encodePacked`)](#hash-of-encode-packed) | review | 9 |
+| 10 | [Contract fails while being deployed](#deployment-failed) | review | 8 |
+| 11 | [Out-of-range enum values are accepted](#enum-range-not-checked) | review | 5 |
+| 12 | [Timed out (over 10 s)](#timeout) | review | 3 |
+| 13 | [Rejected on Soroban only (not yet explained)](#soroban-only-rejection) | soroban-gap | 47 |
+| 14 | [Rejected by Solang on every target](#solang-language-gap) | solang-gap | 190 |
+| 15 | [Native value transfer (`{value: …}`, `.balance`, `.transfer`)](#value-transfer-uint512) | documented-unsupported | 12 |
+| 16 | [Public getters for struct state variables](#struct-public-getter) | documented-unsupported | 11 |
+| 17 | [`abi.encode` returns Soroban handles, not ABI bytes](#abi-encode-handles) | documented-difference | 22 |
+| 18 | [`abi.decode` of bytes from outside the contract](#abi-decode-external-bytes) | documented-difference | 5 |
+| 19 | [EVM-only test that also crashes the compiler](#evm-only-also-crashed) | evm-only | 148 |
+| 20 | [EVM-only feature](#evm-only) | evm-only | 89 |
+| 21 | [Malformed or raw EVM calldata](#evm-calldata-shape) | evm-only | 8 |
+| 22 | [Ethereum address literals](#eth-address-literal) | evm-only | 4 |
+| 23 | [Fallback and receive functions](#evm-fallback-receive) | evm-only | 3 |
+| 24 | [Reading contract bytecode (`address.code`)](#address-code) | evm-only | 2 |
+| 25 | [Tests that import files from outside the test](#external-source-files) | tool | 15 |
+| 26 | [Block number / timestamp start at 0 in sorobench](#test-env-block) | tool | 2 |
+| 27 | [Not runnable by sorobench](#tool-unsupported) | tool | 1 |
 
 <a id="panic-unsupported-abi-type"></a>
 ### Unsupported type crashes the Soroban encoder/decoder
@@ -226,8 +225,8 @@ A file with more than one kind of failure is counted in each of its categories.
 
 <details><summary>Files</summary>
 
-- `array/copying/nested_array_element_calldata_to_storage.sol` — compiler crashed: solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1441:18)
-- `array/copying/nested_array_element_memory_to_storage.sol` — compiler crashed: solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1441:18)
+- `array/copying/nested_array_element_calldata_to_storage.sol` — compiler crashed: solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1466:18)
+- `array/copying/nested_array_element_memory_to_storage.sol` — compiler crashed: solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1466:18)
 - `array/fixed_arrays_in_storage.sol` — compiler crashed: killed by signal 9
 - `constructor/functions_called_by_constructor_through_dispatch.sol` — compiler crashed: solang panicked mid-compile (ICE): called `Option::unwrap()` on a `None` value (at solang/src/emit/instructions.rs:747:18)
 - `functionCall/call_function_returning_nothing_via_pointer.sol` — compiler crashed: solang panicked mid-compile (ICE): called `Option::unwrap()` on a `None` value (at solang/src/emit/instructions.rs:747:18)
@@ -244,7 +243,7 @@ A file with more than one kind of failure is counted in each of its categories.
 <a id="llvm-assert-other"></a>
 ### Other LLVM assertion failures
 
-**Category:** bug · **Files:** 8 · **Rule:** `llvm-assert-other`
+**Category:** bug · **Files:** 6 · **Rule:** `llvm-assert-other`
 
 **What it means.** LLVM aborts on invalid IR produced by Solang (type mismatch in replace-all-uses, inliner assertion, …). Internal compiler error.
 
@@ -257,33 +256,9 @@ A file with more than one kind of failure is counted in each of its categories.
 - `arithmetics/addmod_mulmod.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/Transforms/Utils/InlineFunction.cpp:2823: llvm::InlineResult llvm::InlineFunction(llvm::CallBase&, llvm::InlineFunctionInfo&, bool, llvm::AA…
 - `arithmetics/addmod_mulmod_zero.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/Transforms/Utils/InlineFunction.cpp:2823: llvm::InlineResult llvm::InlineFunction(llvm::CallBase&, llvm::InlineFunctionInfo&, bool, llvm::AA…
 - `array/delete/memory_arrays_delete.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/IR/Value.cpp:502: void llvm::Value::doRAUW(llvm::Value*, llvm::Value::ReplaceMetadataUses): Assertion `New && "Value::replaceAllUsesWith(<nu…
-- `events/event_selector.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/IR/Type.cpp:314: static llvm::IntegerType* llvm::IntegerType::get(llvm::LLVMContext&, unsigned int): Assertion `NumBits >= MIN_INT_BITS && "…
-- `events/event_selector_file_level.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/IR/Type.cpp:314: static llvm::IntegerType* llvm::IntegerType::get(llvm::LLVMContext&, unsigned int): Assertion `NumBits >= MIN_INT_BITS && "…
 - `functionTypes/function_delete_stack.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/IR/Value.cpp:502: void llvm::Value::doRAUW(llvm::Value*, llvm::Value::ReplaceMetadataUses): Assertion `New && "Value::replaceAllUsesWith(<nu…
 - `metaTypes/name_other_contract.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/IR/Value.cpp:505: void llvm::Value::doRAUW(llvm::Value*, llvm::Value::ReplaceMetadataUses): Assertion `New->getType() == getType() && "repla…
 - `variables/delete_local.sol` — compiler crashed: killed by signal 6: sorobench: llvm/lib/IR/Value.cpp:502: void llvm::Value::doRAUW(llvm::Value*, llvm::Value::ReplaceMetadataUses): Assertion `New && "Value::replaceAllUsesWith(<nu…
-
-</details>
-
-<a id="stack-overflow"></a>
-### Stack overflow on recursive struct types
-
-**Category:** bug · **Files:** 6 · **Rule:** `stack-overflow`
-
-**What it means.** The compiler recurses without end, typically on a struct that refers to itself through an array or mapping.
-
-**Suggested fix.** Guard the recursive type walk in the Soroban encoding/layout code.
-
-**Docs.** Internal error.
-
-<details><summary>Files</summary>
-
-- `structs/array_of_recursive_struct.sol` — compiler crashed: killed by signal 6: thread 'main' has overflowed its stack
-- `structs/conversion/recursive_storage_memory.sol` — compiler crashed: killed by signal 6: thread 'main' has overflowed its stack
-- `structs/conversion/recursive_storage_memory_complex.sol` — compiler crashed: killed by signal 6: thread 'main' has overflowed its stack
-- `structs/recursive_structs.sol` — compiler crashed: killed by signal 6: thread 'main' has overflowed its stack
-- `structs/struct_reference.sol` — compiler crashed: killed by signal 6: thread 'main' has overflowed its stack
-- `structs/structs.sol` — compiler crashed: killed by signal 6: thread 'main' has overflowed its stack
 
 </details>
 
@@ -344,32 +319,6 @@ A file with more than one kind of failure is counted in each of its categories.
 
 </details>
 
-<a id="deployment-failed"></a>
-### Contract fails while being deployed
-
-**Category:** review · **Files:** 10 · **Rule:** `deployment-failed`
-
-**What it means.** The contract's constructor (or state initialisation) fails on the Soroban host, so no call can run. On the EVM the same contract deploys normally. Likely a Solang bug in constructor or initializer code.
-
-**Suggested fix.** Minimise the constructor/initialisers and check the host error.
-
-**Docs.** docs/targets/soroban_support_matrix.rst, 'Contract model' (constructors supported).
-
-<details><summary>Files</summary>
-
-- `array/copying/array_of_struct_calldata_to_storage.sol` — failed at runtime `f((uint128,uint64,uint128)[])`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `array/copying/array_of_struct_memory_to_storage.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `array/copying/array_storage_multi_items_per_slot.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `array/dynamic_array_cleanup.sol` — failed at runtime `fill()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `storage/accessors_mapping_for_array.sol` — failed at runtime `data(uint256,uint256)`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `structs/calldata/calldata_struct_to_storage.sol` — failed at runtime `f(uint32,(uint256,uint64,bytes2),uint256)`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `structs/struct_copy_via_local.sol` — failed at runtime `test()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `structs/struct_memory_to_storage.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `structs/struct_storage_to_memory.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-- `types/mapping/copy_struct_to_array_stored_in_mapping.sol` — failed at runtime `from_storage_to_static_array()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
-
-</details>
-
 <a id="hash-of-encode-packed"></a>
 ### Hashes differ (input built with `abi.encodePacked`)
 
@@ -392,6 +341,30 @@ A file with more than one kind of failure is counted in each of its categories.
 - `builtinFunctions/sha256.sol` — wrong value `f(int256)`: expected [Bytes([227, 137, 144, 208, 199, 252, 0, 152, 128, 169, 192, 124, 35, 132, 46, 136, 108, 107, 189, 201, 100, 206, 107, 221, 88, 23, 173, 53, 115, 53, 2…
 - `builtinFunctions/sha256_packed.sol` — wrong value `f(int256)`: expected [Bytes([128, 78, 13, 112, 3, 207, 215, 15, 201, 37, 220, 16, 49, 116, 217, 248, 152, 235, 177, 66, 236, 194, 162, 134, 218, 26, 189, 34, 172, 44, 227, …
 - `cleanup/cleanup_bytes_types_shortening_newCodeGen.sol` — wrong value `f()`: expected [Bytes([255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])], got Bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…
+
+</details>
+
+<a id="deployment-failed"></a>
+### Contract fails while being deployed
+
+**Category:** review · **Files:** 8 · **Rule:** `deployment-failed`
+
+**What it means.** The contract's constructor (or state initialisation) fails on the Soroban host, so no call can run. On the EVM the same contract deploys normally. Likely a Solang bug in constructor or initializer code.
+
+**Suggested fix.** Minimise the constructor/initialisers and check the host error.
+
+**Docs.** docs/targets/soroban_support_matrix.rst, 'Contract model' (constructors supported).
+
+<details><summary>Files</summary>
+
+- `array/copying/array_of_struct_calldata_to_storage.sol` — failed at runtime `f((uint128,uint64,uint128)[])`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
+- `array/copying/array_of_struct_memory_to_storage.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
+- `array/copying/array_storage_multi_items_per_slot.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
+- `array/dynamic_array_cleanup.sol` — failed at runtime `fill()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
+- `structs/calldata/calldata_struct_to_storage.sol` — failed at runtime `f(uint32,(uint256,uint64,bytes2),uint256)`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
+- `structs/struct_copy_via_local.sol` — failed at runtime `test()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
+- `structs/struct_memory_to_storage.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
+- `structs/struct_storage_to_memory.sol` — failed at runtime `f()`: contract deployment failed: called `Result::unwrap()` on an `Err` value: HostError: Error(Context, InvalidAction)
 
 </details>
 
@@ -436,7 +409,7 @@ A file with more than one kind of failure is counted in each of its categories.
 <a id="soroban-only-rejection"></a>
 ### Rejected on Soroban only (not yet explained)
 
-**Category:** soroban-gap · **Files:** 40 · **Rule:** `soroban-only-rejection`
+**Category:** soroban-gap · **Files:** 47 · **Rule:** `soroban-only-rejection`
 
 **What it means.** Solang rejects this test for Soroban, but accepts the same code for its Polkadot target, so the limitation is specific to the Soroban backend. No dictionary rule explains it yet.
 
@@ -459,6 +432,7 @@ A file with more than one kind of failure is counted in each of its categories.
 - `builtinFunctions/msg_sig.sol` — rejected: 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not by selector
 - `builtinFunctions/msg_sig_after_internal_call_is_same.sol` — rejected: 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not by selector
 - `calldata/copy_from_calldata_removes_bytes_data.sol` — rejected: Variable 'emptyData' is undefined
+- `events/event_selector_file_level.sol` — rejected: event selector is not supported on Soroban
 - `functionSelector/function_selector_via_contract_name.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector; function selectors are not available on Soroban, because Soroban calls fu…
 - `functionTypes/selector_1.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
 - `functionTypes/selector_2.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
@@ -471,8 +445,14 @@ A file with more than one kind of failure is counted in each of its categories.
 - `operators/shifts/shift_left_larger_type.sol` — rejected: left shift by 254 is not possible
 - `specialFunctions/abi_encode_with_signature_from_string.sol` — rejected: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'
 - `state/msg_sig.sol` — rejected: 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not by selector; 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not…
+- `structs/array_of_recursive_struct.sol` — rejected: recursive structs are not supported on the Soroban target
+- `structs/conversion/recursive_storage_memory.sol` — rejected: recursive structs are not supported on the Soroban target
+- `structs/conversion/recursive_storage_memory_complex.sol` — rejected: recursive structs are not supported on the Soroban target
 - `structs/msg_data_to_struct_member_copy.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
+- `structs/recursive_structs.sol` — rejected: recursive structs are not supported on the Soroban target
+- `structs/struct_reference.sol` — rejected: recursive structs are not supported on the Soroban target
 - `structs/struct_referencing.sol` — rejected: Variable 's' is undefined; Variable 's' is undefined
+- `structs/structs.sol` — rejected: recursive structs are not supported on the Soroban target
 - `tryCatch/assert.sol` — rejected: The try-catch statement is not supported on Soroban. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information
 - `tryCatch/nested.sol` — rejected: The try-catch statement is not supported on Soroban. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information
 - `tryCatch/simple.sol` — rejected: The try-catch statement is not supported on Soroban. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information
@@ -492,7 +472,7 @@ A file with more than one kind of failure is counted in each of its categories.
 <a id="solang-language-gap"></a>
 ### Rejected by Solang on every target
 
-**Category:** solang-gap · **Files:** 189 · **Rule:** `solang-language-gap`
+**Category:** solang-gap · **Files:** 190 · **Rule:** `solang-language-gap`
 
 **What it means.** Solang rejects this code for Polkadot as well, so this is a general Solang language limitation (for example calldata slices, signed `**`, some function-type and array conversions, `super`, library `using for` calls), not something specific to Soroban.
 
@@ -574,7 +554,8 @@ A file with more than one kind of failure is counted in each of its categories.
 - `deployedCodeExclusion/super_function_deployed.sol` — rejected: 'super' not found
 - `deployedCodeExclusion/virtual_function_deployed.sol` — rejected: 'super' not found
 - `errors/error_selector.sol` — rejected: contract 'L' does not have a member called 'E'; contract 'L' does not have a member called 'E'; contract 'S' does not have a member called 'E'; contract 'T' does not have a member …
-- `events/event_shadowing_file_level.sol` — rejected: multiple definitions of event
+- `events/event_selector.sol` — rejected: event selector is not supported on Soroban; event selector is not supported on Soroban; event selector is not supported on Soroban; event selector is not supported on Soroban; even…
+- `events/event_shadowing_file_level.sol` — rejected: event selector is not supported on Soroban; multiple definitions of event
 - `events/event_signature_in_library.sol` — rejected: Variable 's' is undefined
 - `exponentiation/literal_base.sol` — rejected: exponation (**) is not allowed with signed types
 - `expressions/conditional_expression_functions.sol` — rejected: expression of type function() internal returns (uint256) not allowed

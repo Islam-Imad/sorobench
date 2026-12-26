@@ -4647,7 +4647,7 @@ dependencies = [
 [[package]]
 name = "solang"
 version = "0.4.0"
-source = "git+https://github.com/hyperledger-solang/solang?rev=71d06ceba67251d3b04d9e9d60d6795c02f675ff#71d06ceba67251d3b04d9e9d60d6795c02f675ff"
+source = "git+https://github.com/hyperledger-solang/solang?rev=827c3f9742760172a08826f05a582679cc7c3ea2#827c3f9742760172a08826f05a582679cc7c3ea2"
 dependencies = [
  "anchor-syn",
  "ark-bls12-381",
@@ -4740,7 +4740,7 @@ dependencies = [
 [[package]]
 name = "solang-parser"
 version = "0.4.0"
-source = "git+https://github.com/hyperledger-solang/solang?rev=71d06ceba67251d3b04d9e9d60d6795c02f675ff#71d06ceba67251d3b04d9e9d60d6795c02f675ff"
+source = "git+https://github.com/hyperledger-solang/solang?rev=827c3f9742760172a08826f05a582679cc7c3ea2#827c3f9742760172a08826f05a582679cc7c3ea2"
 dependencies = [
  "itertools 0.12.1",
  "lalrpop",

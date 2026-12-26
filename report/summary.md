@@ -7,25 +7,25 @@
 
 ## Headline
 
-Of **1239** candidates (1503 − 237 filtered − 27 housekeeping), **615 (49.6%)** pass; **410** gaps (mismatch/trap + non-filtered compile-fail) — solang's TODO list; **148** crashes and **3** timeouts (solang should reject cleanly / not hang).
+Of **1239** candidates (1503 − 237 filtered − 27 housekeeping), **617 (49.8%)** pass; **416** gaps (mismatch/trap + non-filtered compile-fail) — solang's TODO list; **140** crashes and **3** timeouts (solang should reject cleanly / not hang).
 
 **237** tests excluded (EVM-only, Soroban platform can't express — see the exclusion ledger below).
 
-Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nofaithful/unsupported).
+Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nofaithful/unsupported).
 
 ## Buckets (file-level)
 
 | bucket | files | % |
 |---|---:|---:|
-| PASS_ALL | 544 | 36.2% |
+| PASS_ALL | 546 | 36.3% |
 | PASS_SOME | 71 | 4.7% |
-| HAS_FAIL | 137 | 9.1% |
+| HAS_FAIL | 135 | 9.0% |
 | ONLY_OTHER | 62 | 4.1% |
-| GAP | 273 | 18.2% |
+| GAP | 281 | 18.7% |
 | FILTERED | 237 | 15.8% |
 | UNSUPPORTED | 1 | 0.1% |
 | NO_BLOCK | 27 | 1.8% |
-| CRASH | 148 | 9.8% |
+| CRASH | 140 | 9.3% |
 | TIMEOUT | 3 | 0.2% |
 
 ## By directory
@@ -51,7 +51,7 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 | ecrecover | 5 | 0 | 0 | 0 | 0 | 5 | 0 |
 | enums | 11 | 8 | 1 | 2 | 0 | 0 | 0 |
 | errors | 12 | 11 | 0 | 0 | 1 | 0 | 0 |
-| events | 41 | 19 | 3 | 2 | 2 | 8 | 7 |
+| events | 41 | 19 | 3 | 2 | 4 | 8 | 5 |
 | exponentiation | 3 | 0 | 0 | 0 | 1 | 2 | 0 |
 | expressions | 19 | 13 | 0 | 0 | 5 | 1 | 0 |
 | externalContracts | 14 | 0 | 0 | 0 | 5 | 3 | 6 |
@@ -86,11 +86,11 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 | specialFunctions | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
 | state | 19 | 0 | 0 | 2 | 1 | 14 | 2 |
 | statements | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
-| storage | 18 | 9 | 1 | 1 | 3 | 0 | 4 |
+| storage | 18 | 10 | 1 | 0 | 3 | 0 | 4 |
 | strings | 13 | 11 | 0 | 1 | 1 | 0 | 0 |
-| structs | 72 | 40 | 5 | 7 | 8 | 5 | 7 |
+| structs | 72 | 40 | 5 | 7 | 14 | 5 | 1 |
 | tryCatch | 19 | 0 | 0 | 0 | 13 | 6 | 0 |
-| types | 35 | 20 | 2 | 4 | 6 | 0 | 3 |
+| types | 35 | 21 | 2 | 3 | 6 | 0 | 3 |
 | underscore | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | uninitializedFunctionPointer | 6 | 0 | 0 | 0 | 0 | 2 | 4 |
 | userDefinedValueType | 30 | 1 | 3 | 1 | 6 | 10 | 9 |
@@ -100,7 +100,7 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 | viaYul | 91 | 47 | 2 | 3 | 12 | 20 | 7 |
 | virtualFunctions | 6 | 2 | 1 | 0 | 1 | 0 | 2 |
 
-## Failures (mismatch / trap) — 137 file(s)
+## Failures (mismatch / trap) — 135 file(s)
 
 - `abiEncoderV1/abi_decode_dynamic_array.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `abiEncoderV1/abi_decode_static_array.sol` — TRAP `f(bytes)`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
@@ -162,9 +162,9 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 - `array/push/array_push_nested_from_memory.sol` — TRAP `f()`: Error(Context, InvalidAction); log: VM call trapped with HostError, f, Error(Value, InvalidInput)
 - `array/push/push_no_args_struct.sol` — TRAP `a(uint256)`: Error(Context, InvalidAction); log: VM call trapped with HostError, a, Error(Value, InvalidInput)
 - `builtinFunctions/iterated_keccak256_with_bytes.sol` — MISMATCH `foo()`: expected [Bytes([179, 56, 238, 252, 226, 6, 249, 245, 123, 131, 170, 115, 141, 238, 205, 83, 38, 220, 75, 114, 221, 129, 238, 106, 124, 98, 26, 111, 172, 183, 172, 220])], got Bytes([27, 116, 164, 11, 240, 153, 249, 24, 238, 239, 3, 139, 250, 166, 207, 146, 153, 62, 173, 181, 108, …
-- … and 77 more
+- … and 75 more
 
-## Crashes (isolated in a subprocess) — 148 file(s)
+## Crashes (isolated in a subprocess) — 140 file(s)
 
 - `abiEncoderV2/abi_encode_v2_in_function_inherited_in_v1_contract.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `abiEncoderV2/abi_encode_v2_in_modifier_used_in_v1_contract.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
@@ -183,8 +183,8 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 - `array/copying/calldata_1d_array_into_2d_memory_array_element.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `array/copying/copy_removes_bytes_data.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `array/copying/copying_bytes_multiassign.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
-- `array/copying/nested_array_element_calldata_to_storage.sol` — solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1441:18)
-- `array/copying/nested_array_element_memory_to_storage.sol` — solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1441:18)
+- `array/copying/nested_array_element_calldata_to_storage.sol` — solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1466:18)
+- `array/copying/nested_array_element_memory_to_storage.sol` — solang panicked mid-compile (ICE): not an array (at solang/src/sema/types.rs:1466:18)
 - `array/delete/bytes_delete_element.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
 - `array/delete/delete_removes_bytes_data.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `array/delete/memory_arrays_delete.sol` — killed by signal 6: sorobench: llvm/lib/IR/Value.cpp:502: void llvm::Value::doRAUW(llvm::Value*, llvm::Value::ReplaceMetadataUses): Assertion `New && "Value::replaceAllUsesWith(<null>) is invalid!"' failed.
@@ -216,8 +216,6 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 - `events/event_indexed_function.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `events/event_indexed_function2.sol` — solang panicked mid-compile (ICE): type 'function() external' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `events/event_really_lots_of_data.sol` — solang panicked mid-compile (ICE): this Soroban builtin is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
-- `events/event_selector.sol` — killed by signal 6: sorobench: llvm/lib/IR/Type.cpp:314: static llvm::IntegerType* llvm::IntegerType::get(llvm::LLVMContext&, unsigned int): Assertion `NumBits >= MIN_INT_BITS && "bitwidth too small"' failed.
-- `events/event_selector_file_level.sol` — killed by signal 6: sorobench: llvm/lib/IR/Type.cpp:314: static llvm::IntegerType* llvm::IntegerType::get(llvm::LLVMContext&, unsigned int): Assertion `NumBits >= MIN_INT_BITS && "bitwidth too small"' failed.
 - `fallback/call_forward_bytes.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `freeFunctions/new_operator.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `functionCall/bare_call_no_returndatacopy.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
@@ -226,7 +224,9 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 - `functionCall/call_internal_function_via_expression.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:631: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(Args.size() == FTy->getNumParams() || (FTy->isVarArg() …
 - `functionCall/calling_nonexisting_contract_throws.sol` — killed by signal 6: sorobench: llvm/lib/IR/Instructions.cpp:636: void llvm::CallInst::init(llvm::FunctionType*, llvm::Value*, llvm::ArrayRef<llvm::Value*>, llvm::ArrayRef<llvm::OperandBundleDefT<llvm::Value*> >, const llvm::Twine&): Assertion `(i >= FTy->getNumParams() || FTy->getParamType(i) == Arg…
 - `functionCall/calling_uninitialized_function.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
-- … and 88 more
+- `functionCall/creation_function_call_with_args.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- `functionCall/creation_function_call_with_salt.sol` — solang panicked mid-compile (ICE): type 'function_selector' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
+- … and 80 more
 
 ## Timeouts — 3 file(s)
 
@@ -234,7 +234,7 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 - `array/array_storage_push_empty.sol` — exceeded 10s
 - `array/array_storage_push_pop.sol` — exceeded 10s
 
-## Gaps — clean compile-fail, portable source (solang TODO) — 273 file(s)
+## Gaps — clean compile-fail, portable source (solang TODO) — 281 file(s)
 
 - `abiEncoderV1/abi_encode_call.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'
 - `abiEncoderV1/abi_encode_calldata_slice.sol` — solang: slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet
@@ -296,7 +296,7 @@ Call-level across ran files: **2088 pass**, **471 fail**, 420 other (skipped/nof
 - `array/pop/array_pop_isolated.sol` — solang: 'pop' not found
 - `array/pop/byte_array_pop_isolated.sol` — solang: 'pop' not found
 - `array/push/push_no_args_1d.sol` — solang: expression is not assignable
-- … and 213 more
+- … and 221 more
 
 ## Exclusion ledger — filtered (EVM-only, platform can't express) — 237 file(s)
 
