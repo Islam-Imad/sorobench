@@ -205,19 +205,19 @@ fn walk_expr(e: &pt::Expression) -> Option<FilterReason> {
         }
         E::FunctionCall(_, callee, args) => {
             check!(match_call(callee));
-            check!(walk_expr(callee));
+            check!(walk_callee(callee));
             for a in args {
                 check!(walk_expr(a));
             }
         }
         E::FunctionCallBlock(_, callee, block) => {
             check!(match_call(callee));
-            check!(walk_expr(callee));
+            check!(walk_callee(callee));
             check!(walk_statement(block));
         }
         E::NamedFunctionCall(_, callee, args) => {
             check!(match_call(callee));
-            check!(walk_expr(callee));
+            check!(walk_callee(callee));
             for na in args {
                 check!(walk_expr(&na.expr));
             }
@@ -264,6 +264,17 @@ fn walk_expr(e: &pt::Expression) -> Option<FilterReason> {
     None
 }
 
+/// A called `x.selector(...)` is a user function named `selector` (attached
+/// with `using`); a real selector is a value and is never called.
+fn walk_callee(callee: &pt::Expression) -> Option<FilterReason> {
+    match callee.strip_parentheses() {
+        pt::Expression::MemberAccess(_, recv, member) if member.name == "selector" => {
+            walk_expr(recv)
+        }
+        _ => walk_expr(callee),
+    }
+}
+
 /// A bare call `name(...)` to a filtered EVM builtin.
 fn match_call(callee: &pt::Expression) -> Option<FilterReason> {
     if let pt::Expression::Variable(id) = callee.strip_parentheses() {
@@ -276,12 +287,15 @@ fn match_call(callee: &pt::Expression) -> Option<FilterReason> {
     None
 }
 
-/// A member access: the EVM globals (`msg.value`, `tx.origin`, `block.*`) and
-/// the low-level `.delegatecall` / `.staticcall` (receiver-agnostic).
+/// A member access: the EVM globals (`msg.value`, `tx.origin`, `block.*`), the
+/// low-level `.delegatecall` / `.staticcall` and `.selector` (receiver-agnostic),
+/// and the selector builtins (`msg.sig`, `abi.encodeWithSelector/Signature`).
+/// Soroban calls functions by name, so solang rejects selectors at sema.
 fn match_member(recv: &pt::Expression, member: &pt::Identifier) -> Option<FilterReason> {
     match member.name.as_str() {
         "delegatecall" => return reason(".delegatecall", Category::Construct),
         "staticcall" => return reason(".staticcall", Category::Construct),
+        "selector" => return reason(".selector", Category::SemaGated),
         _ => {}
     }
     let recv_name = match recv.strip_parentheses() {
@@ -290,6 +304,13 @@ fn match_member(recv: &pt::Expression, member: &pt::Identifier) -> Option<Filter
     };
     match (recv_name, member.name.as_str()) {
         (Some("msg"), "value") => reason("msg.value", Category::NoSemantics),
+        (Some("msg"), "sig") => reason("msg.sig", Category::SemaGated),
+        (Some("abi"), "encodeWithSelector") => {
+            reason("abi.encodeWithSelector", Category::SemaGated)
+        }
+        (Some("abi"), "encodeWithSignature") => {
+            reason("abi.encodeWithSignature", Category::SemaGated)
+        }
         (Some("tx"), "origin") => reason("tx.origin", Category::SemaGated),
         (Some("tx"), "gasprice") => reason("tx.gasprice", Category::NoSemantics),
         (Some("block"), "coinbase") => reason("block.coinbase", Category::SemaGated),
@@ -376,6 +397,40 @@ mod tests {
         assert_eq!(
             feat("contract C{function f()public{assembly{let x:=1}}}"),
             Some("assembly")
+        );
+    }
+
+    #[test]
+    fn detects_selectors() {
+        assert_eq!(
+            feat("contract C{function f()public pure returns(bytes4){return this.f.selector;}}"),
+            Some(".selector")
+        );
+        assert_eq!(
+            feat("contract C{event E(); function f()public pure returns(bytes32){return E.selector;}}"),
+            Some(".selector")
+        );
+        assert_eq!(
+            feat("contract C{function f()public pure returns(bytes4){return msg.sig;}}"),
+            Some("msg.sig")
+        );
+        assert_eq!(
+            feat("contract C{function f()public pure returns(bytes memory){return abi.encodeWithSelector(0x12345678);}}"),
+            Some("abi.encodeWithSelector")
+        );
+        assert_eq!(
+            feat("contract C{function f()public pure returns(bytes memory){return abi.encodeWithSignature(\"g()\");}}"),
+            Some("abi.encodeWithSignature")
+        );
+        // a user function named `selector` attached with `using` is not a selector.
+        assert_eq!(
+            feat("library L{function selector(uint x)internal pure returns(uint){return x;}} contract C{using L for uint; function f(uint x)public pure returns(uint){return x.selector();}}"),
+            None
+        );
+        // `abi.encodeCall` is supported on Soroban (#2181), so it stays a candidate.
+        assert_eq!(
+            feat("contract C{function g()public{} function f()public view returns(bytes memory){return abi.encodeCall(this.g,());}}"),
+            None
         );
     }
 

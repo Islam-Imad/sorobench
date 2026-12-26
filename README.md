@@ -116,17 +116,20 @@ From the last full corpus run (`report/summary.md`, solc **v0.8.22**, 1503 tests
 [`827c3f9`](https://github.com/hyperledger-solang/solang/commit/827c3f9742760172a08826f05a582679cc7c3ea2)
 (`main` after #2179):
 
-**Headline:** of **1239** candidates (1503 − 237 filtered − 27 housekeeping),
-**617 (49.8%)** pass; **416** gaps (a checked mismatch/trap, or a clean
+**Headline:** of **1207** candidates (1503 − 269 filtered − 27 housekeeping),
+**617 (51.1%)** pass; **384** gaps (a checked mismatch/trap, or a clean
 compile-fail on portable source) are solang's TODO list; **140** crashes and
 **3** timeouts (solang should reject cleanly, not abort or hang). Call by call
 across the files that ran: **2096 pass**, **463 fail**, 420 other (skipped /
 nofaithful / unsupported).
 
-**237** tests are excluded as EVM-only — a source-level AST scan (`src/filter.rs`)
+**269** tests are excluded as EVM-only — a source-level AST scan (`src/filter.rs`)
 drops assembly, `selfdestruct`, `ecrecover`, `tx.origin`, `msg.value`, the
-low-level `.delegatecall` / `.staticcall`, and the `block.*` globals, which the
-Soroban platform can't express, so they aren't counted against solang.
+low-level `.delegatecall` / `.staticcall`, the `block.*` globals, and function
+selectors (`.selector`, `msg.sig`, `abi.encodeWithSelector` /
+`abi.encodeWithSignature`), which the Soroban platform can't express, so they
+aren't counted against solang. Selectors are excluded because Soroban calls
+functions by name: solang rejects them on purpose (#2180).
 
 File-level buckets:
 
@@ -136,8 +139,8 @@ File-level buckets:
 | `PASS_SOME` | 71 | 4.7% | passed, some calls skipped |
 | `HAS_FAIL` | 135 | 9.0% | a checked mismatch/trap: a real bug |
 | `ONLY_OTHER` | 62 | 4.1% | nothing checkable ran |
-| `GAP` | 281 | 18.7% | clean compile-fail on portable source: a solang gap |
-| `FILTERED` | 237 | 15.8% | compile-fail using an EVM-only feature: excluded |
+| `GAP` | 249 | 16.6% | clean compile-fail on portable source: a solang gap |
+| `FILTERED` | 269 | 17.9% | compile-fail using an EVM-only feature: excluded |
 | `UNSUPPORTED` | 1 | 0.1% | unsupported Soroban platform feature |
 | `NO_BLOCK` | 27 | 1.8% | no `// ----` expectations |
 | `CRASH` | 140 | 9.3% | uncatchable abort (caught by isolation) |
@@ -152,7 +155,8 @@ rounding them up, which fixed many overflow results (46.7% → 49.8%). Later
 `main` rejects function selectors on Soroban by design (#2180), and the 37
 contract-construction files now crash in the encoder instead of failing
 cleanly (49.6%, crashes 135 → 148). Later fixes turned 8 crashes into clean
-errors and 2 failing tests into passes (49.8%, crashes 140). What remains in `GAP` is spread across many
+errors and 2 failing tests into passes (49.8%, crashes 140). sorobench now
+filters selector tests like the other EVM-only features (51.1%). What remains in `GAP` is spread across many
 smaller causes, led by unresolved names, slices and `try`/`catch` (see
 `ledger/gap.md`). `summary.md` lists every
 gap, crash, and timeout (with its reason), plus the exclusion ledger, so gaps can be looked
@@ -296,8 +300,8 @@ whose failure is a missing `import` (a `file not found` — sorobench feeds sola
 one source at a time) are grouped under a single **harness** cause and flagged, so
 they never inflate the real solang list. The result lands in `ledger/gap.md`
 (a "major gaps" table + the files under each cause) and the top causes print to
-the console. Today: 281 GAP files → 86 solang root causes + 15 multi-file-import
-files; the biggest is *"'X' not found"* (20 files).
+the console. Today: 249 GAP files → 79 solang root causes + 15 multi-file-import
+files; the biggest is *"'X' not found"* (19 files).
 
 ### Your own tests: `custom_tests/`
 

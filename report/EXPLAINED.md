@@ -1,6 +1,6 @@
 # sorobench — explained results
 
-1503 tests from the solc semantic test suite were compiled with Solang for Soroban and run. **617 of 1239 (49.8%) pass.** 237 tests are excluded because they rely on EVM-only features, and 27 have nothing to check.
+1503 tests from the solc semantic test suite were compiled with Solang for Soroban and run. **617 of 1207 (51.1%) pass.** 269 tests are excluded because they rely on EVM-only features, and 27 have nothing to check.
 
 Every failure below is matched against sorobench's explanation dictionary, which is grounded in Solang's own Soroban documentation. A failure nothing explains is listed under **review**; it is not assumed to be a bug.
 
@@ -10,11 +10,11 @@ Every failure below is matched against sorobench's explanation dictionary, which
 |---|---:|---|
 | **bug** | 140 | Violates Solang's documented behaviour: compiler crashes and wrong results |
 | **review** | 111 | Not explained yet: needs a human to check it against the docs |
-| **soroban-gap** | 47 | Missing on Soroban, not documented, works on Solang's other targets |
-| **solang-gap** | 190 | Rejected by Solang on every target: a general Solang limitation |
+| **soroban-gap** | 28 | Missing on Soroban, not documented, works on Solang's other targets |
+| **solang-gap** | 177 | Rejected by Solang on every target: a general Solang limitation |
 | **documented-unsupported** | 23 | Solang's docs list the feature as not supported on Soroban |
 | **documented-difference** | 27 | Solang's docs describe this behaviour as intended on Soroban |
-| **evm-only** | 254 | Relies on an EVM concept that Soroban does not have |
+| **evm-only** | 286 | Relies on an EVM concept that Soroban does not have |
 | **tool** | 18 | A sorobench or test-environment limitation, not Solang |
 
 A file with more than one kind of failure is counted in each of its categories.
@@ -35,14 +35,14 @@ A file with more than one kind of failure is counted in each of its categories.
 | 10 | [Contract fails while being deployed](#deployment-failed) | review | 8 |
 | 11 | [Out-of-range enum values are accepted](#enum-range-not-checked) | review | 5 |
 | 12 | [Timed out (over 10 s)](#timeout) | review | 3 |
-| 13 | [Rejected on Soroban only (not yet explained)](#soroban-only-rejection) | soroban-gap | 47 |
-| 14 | [Rejected by Solang on every target](#solang-language-gap) | solang-gap | 190 |
+| 13 | [Rejected on Soroban only (not yet explained)](#soroban-only-rejection) | soroban-gap | 28 |
+| 14 | [Rejected by Solang on every target](#solang-language-gap) | solang-gap | 177 |
 | 15 | [Native value transfer (`{value: …}`, `.balance`, `.transfer`)](#value-transfer-uint512) | documented-unsupported | 12 |
 | 16 | [Public getters for struct state variables](#struct-public-getter) | documented-unsupported | 11 |
 | 17 | [`abi.encode` returns Soroban handles, not ABI bytes](#abi-encode-handles) | documented-difference | 22 |
 | 18 | [`abi.decode` of bytes from outside the contract](#abi-decode-external-bytes) | documented-difference | 5 |
 | 19 | [EVM-only test that also crashes the compiler](#evm-only-also-crashed) | evm-only | 148 |
-| 20 | [EVM-only feature](#evm-only) | evm-only | 89 |
+| 20 | [EVM-only feature](#evm-only) | evm-only | 121 |
 | 21 | [Malformed or raw EVM calldata](#evm-calldata-shape) | evm-only | 8 |
 | 22 | [Ethereum address literals](#eth-address-literal) | evm-only | 4 |
 | 23 | [Fallback and receive functions](#evm-fallback-receive) | evm-only | 3 |
@@ -409,7 +409,7 @@ A file with more than one kind of failure is counted in each of its categories.
 <a id="soroban-only-rejection"></a>
 ### Rejected on Soroban only (not yet explained)
 
-**Category:** soroban-gap · **Files:** 47 · **Rule:** `soroban-only-rejection`
+**Category:** soroban-gap · **Files:** 28 · **Rule:** `soroban-only-rejection`
 
 **What it means.** Solang rejects this test for Soroban, but accepts the same code for its Polkadot target, so the limitation is specific to the Soroban backend. No dictionary rule explains it yet.
 
@@ -419,32 +419,15 @@ A file with more than one kind of failure is counted in each of its categories.
 
 <details><summary>Files</summary>
 
-- `abiEncoderV1/abi_encode_call.sol` — rejected: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'
-- `abiEncoderV1/abi_encode_empty_string.sol` — rejected: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWi…
-- `abiencodedecode/abi_encode_call_special_args.sol` — rejected: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeW…
-- `abiencodedecode/abi_encode_with_selector.sol` — rejected: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWi…
-- `abiencodedecode/abi_encode_with_selectorv2.sol` — rejected: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWi…
-- `abiencodedecode/abi_encode_with_signature.sol` — rejected: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeW…
-- `abiencodedecode/abi_encode_with_signaturev2.sol` — rejected: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeW…
 - `arithmetics/signed_mod.sol` — rejected: value 57896044618658097711785492504343953926634992332820282019728792003956564819968 does not fit into type int256.; value 5789604461865809771178549250434395392663499233282028201972…
 - `array/copying/copy_byte_array_in_struct_to_storage.sol` — rejected: Variable 'x' is undefined
-- `builtinFunctions/function_types_sig.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector; function selectors are not available on Soroban, because Soroban calls fu…
-- `builtinFunctions/msg_sig.sol` — rejected: 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not by selector
-- `builtinFunctions/msg_sig_after_internal_call_is_same.sol` — rejected: 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not by selector
 - `calldata/copy_from_calldata_removes_bytes_data.sol` — rejected: Variable 'emptyData' is undefined
-- `events/event_selector_file_level.sol` — rejected: event selector is not supported on Soroban
 - `functionSelector/function_selector_via_contract_name.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector; function selectors are not available on Soroban, because Soroban calls fu…
 - `functionTypes/selector_1.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
 - `functionTypes/selector_2.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
-- `functionTypes/selector_assignment_expression.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
-- `functionTypes/selector_expression_side_effect.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
 - `immutable/getter_call_in_constructor.sol` — rejected: The try-catch statement is not supported on Soroban. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information
-- `interfaceID/homer.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector
-- `interfaceID/interfaces.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector; function selectors are not available on Soroban, because Soroban calls fu…
 - `operators/shifts/shift_cleanup.sol` — rejected: right shift by 16 is not possible; right shift by 16 is not possible
 - `operators/shifts/shift_left_larger_type.sol` — rejected: left shift by 254 is not possible
-- `specialFunctions/abi_encode_with_signature_from_string.sol` — rejected: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'
-- `state/msg_sig.sol` — rejected: 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not by selector; 'msg.sig' is not available on Soroban, because Soroban calls functions by name, not…
 - `structs/array_of_recursive_struct.sol` — rejected: recursive structs are not supported on the Soroban target
 - `structs/conversion/recursive_storage_memory.sol` — rejected: recursive structs are not supported on the Soroban target
 - `structs/conversion/recursive_storage_memory_complex.sol` — rejected: recursive structs are not supported on the Soroban target
@@ -461,9 +444,7 @@ A file with more than one kind of failure is counted in each of its categories.
 - `tryCatch/super_trivial.sol` — rejected: The try-catch statement is not supported on Soroban. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information
 - `tryCatch/trivial.sol` — rejected: The try-catch statement is not supported on Soroban. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information
 - `types/external_function_to_address.sol` — rejected: type 'function() external' is not supported as a Soroban external function parameter
-- `userDefinedValueType/abicodec.sol` — rejected: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'
 - `viaYul/function_address.sol` — rejected: type 'function() external' is not supported as a Soroban external function parameter
-- `viaYul/function_selector.sol` — rejected: function selectors are not available on Soroban, because Soroban calls functions by name, not by selector; function selectors are not available on Soroban, because Soroban calls fu…
 - `viaYul/local_variable_without_init.sol` — rejected: Variable 'x' is undefined
 - `viaYul/loops/return.sol` — rejected: Variable 'a' is undefined; Variable 'a' is undefined
 
@@ -472,7 +453,7 @@ A file with more than one kind of failure is counted in each of its categories.
 <a id="solang-language-gap"></a>
 ### Rejected by Solang on every target
 
-**Category:** solang-gap · **Files:** 190 · **Rule:** `solang-language-gap`
+**Category:** solang-gap · **Files:** 177 · **Rule:** `solang-language-gap`
 
 **What it means.** Solang rejects this code for Polkadot as well, so this is a general Solang language limitation (for example calldata slices, signed `**`, some function-type and array conversions, `super`, library `using for` calls), not something specific to Soroban.
 
@@ -489,8 +470,6 @@ A file with more than one kind of failure is counted in each of its categories.
 - `abiEncoderV2/calldata_array_static_dynamic_static.sol` — rejected: conversion from uint8[1][] to uint8 not possible; conversion from uint8[1][] to uint8 not possible; conversion from uint256[2][] to uint256 not possible; conversion from uint256[2]…
 - `abiEncoderV2/struct/struct_function.sol` — rejected: method 'f' does not exist
 - `abiencodedecode/abi_encode_call.sol` — rejected: 'length' not found; new cannot allocate type 'usertype C.UnsignedNumber'
-- `abiencodedecode/abi_encode_call_is_consistent.sol` — rejected: variable cannot be declared external; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.…
-- `abiencodedecode/abi_encode_call_memory.sol` — rejected: conversion from function() external to function() external not possible
 - `abiencodedecode/abi_encode_call_uint_bytes.sol` — rejected: slice not supported yet
 - `abiencodedecode/contract_array.sol` — rejected: new cannot construct array of 'contract C'
 - `abiencodedecode/contract_array_v2.sol` — rejected: new cannot construct array of 'contract C'
@@ -546,16 +525,12 @@ A file with more than one kind of failure is counted in each of its categories.
 - `cleanup/exp_cleanup_nonzero_base.sol` — rejected: x is already declared; value 256 does not fit into type uint8.
 - `constantEvaluator/negative_fractional_mod.sol` — rejected: expression of type rational not allowed
 - `constants/constants_at_file_level_referencing.sol` — rejected: 'a' not found; 'a' not found; 'b' not found; unknown function or type 'fre'; 'b' not found
-- `constants/function_unreferenced.sol` — rejected: contract 'B' does not have a member called 'g'
 - `constants/same_constants_different_files.sol` — rejected: 'M' is an import
 - `constructor/constructor_function_argument.sol` — rejected: type 'function() external returns (uint256)' is not supported as a Soroban external function parameter
 - `constructor/function_usage_in_constructor_arguments.sol` — rejected: missing arguments to base contract 'BaseBase' constructor; unknown function or type 'g'; missing arguments to base contract 'BaseBase' constructor
 - `deployedCodeExclusion/module_function_deployed.sol` — rejected: 'M' is an import
 - `deployedCodeExclusion/super_function_deployed.sol` — rejected: 'super' not found
 - `deployedCodeExclusion/virtual_function_deployed.sol` — rejected: 'super' not found
-- `errors/error_selector.sol` — rejected: contract 'L' does not have a member called 'E'; contract 'L' does not have a member called 'E'; contract 'S' does not have a member called 'E'; contract 'T' does not have a member …
-- `events/event_selector.sol` — rejected: event selector is not supported on Soroban; event selector is not supported on Soroban; event selector is not supported on Soroban; event selector is not supported on Soroban; even…
-- `events/event_shadowing_file_level.sol` — rejected: event selector is not supported on Soroban; multiple definitions of event
 - `events/event_signature_in_library.sol` — rejected: Variable 's' is undefined
 - `exponentiation/literal_base.sol` — rejected: exponation (**) is not allowed with signed types
 - `expressions/conditional_expression_functions.sol` — rejected: expression of type function() internal returns (uint256) not allowed
@@ -579,9 +554,6 @@ A file with more than one kind of failure is counted in each of its categories.
 - `functionTypes/comparison_operators_for_external_functions.sol` — rejected: expression of type function() external not allowed; expression of type function() external not allowed
 - `functionTypes/function_external_delete_storage.sol` — rejected: accessor function cannot be called via an internal function call
 - `functionTypes/same_function_in_construction_and_runtime_equality_check.sol` — rejected: expression of type function(uint256) internal returns (uint256) not allowed
-- `functionTypes/selector_ternary.sol` — rejected: expression of type function() external not allowed
-- `functionTypes/selector_ternary_function_pointer_from_function_call.sol` — rejected: expression of type function() external not allowed
-- `functionTypes/stack_height_check_on_adding_gas_variable_to_function.sol` — rejected: unexpect block encountered
 - `functionTypes/store_function.sol` — rejected: function arguments do not match in conversion from 'function(function(uint256) external returns (uint256)) internal returns (uint256)' to 'function(function(uint256) external retur…
 - `functionTypes/struct_with_external_function.sol` — rejected: method 'x' does not exist
 - `functionTypes/struct_with_functions.sol` — rejected: method 'x' does not exist
@@ -597,8 +569,6 @@ A file with more than one kind of failure is counted in each of its categories.
 - `inheritance/super_in_constructor_assignment.sol` — rejected: 'super' not found; 'super' not found; 'super' not found; function 'f' override list does not contain 'A'
 - `integer/basic.sol` — rejected: exponation (**) is not allowed with signed types
 - `integer/int.sol` — rejected: exponation (**) is not allowed with signed types; exponation (**) is not allowed with signed types; exponation (**) is not allowed with signed types; exponation (**) is not allowed…
-- `interfaceID/lisa.sol` — rejected: function 'supportsInterface' of abstract contract 'ERC165MappingImplementation' is overloaded; function selectors are not available on Soroban, because Soroban calls functions by n…
-- `interfaceID/lisa_interfaceId.sol` — rejected: function 'supportsInterface' of abstract contract 'ERC165MappingImplementation' is overloaded
 - `libraries/internal_library_function_attached_to_string_accepting_storage.sol` — rejected: function declared 'pure' but this expression reads from state
 - `libraries/library_enum_as_an_expression.sol` — rejected: contract 'Arst' does not have a member called 'Foo'
 - `libraries/library_stray_values.sol` — rejected: 'Lib' is a contract
@@ -624,9 +594,7 @@ A file with more than one kind of failure is counted in each of its categories.
 - `operators/userDefined/all_possible_user_defined_value_types_with_operators.sol` — rejected: conversion to bytes20 from address not allowed; conversion to bytes20 from address not allowed; conversion to bytes20 from address not allowed; conversion to bytes20 from address n…
 - `operators/userDefined/fixed_point_udvt_with_operators.sol` — rejected: exponation (**) is not allowed with signed types
 - `revertStrings/array_slices.sol` — rejected: slice not supported yet
-- `revertStrings/library_non_view_call.sol` — rejected: 'L' is a contract
 - `salted_create/salted_create.sol` — rejected: The try-catch statement is not supported on Soroban. Please, go to https://solang.readthedocs.io/en/latest/language/statements.html#try-catch-statement for more information
-- `specialFunctions/abi_functions_member_access.sol` — rejected: 'abi' not found
 - `storage/chop_sign_bits.sol` — rejected: conversion from int8[] to int16[] not possible; conversion from int8[2] to int16[2] not possible
 - `storage/struct_accessor.sol` — rejected: mapping in a struct variable cannot be public
 - `strings/concat/string_concat_different_types.sol` — rejected: slice not supported yet
@@ -956,7 +924,7 @@ A file with more than one kind of failure is counted in each of its categories.
 <a id="evm-only"></a>
 ### EVM-only feature
 
-**Category:** evm-only · **Files:** 89 · **Rule:** `evm-only`
+**Category:** evm-only · **Files:** 121 · **Rule:** `evm-only`
 
 **What it means.** The test uses a feature that exists only on the EVM (assembly, `selfdestruct`, `ecrecover`, `tx.origin`, `msg.value`, low-level calls, EVM block fields). It is excluded from the pass rate.
 
@@ -966,19 +934,33 @@ A file with more than one kind of failure is counted in each of its categories.
 
 <details><summary>Files</summary>
 
+- `abiEncoderV1/abi_encode_call.sol` — excluded: abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `abiEncoderV1/abi_encode_empty_string.sol` — excluded: abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
 - `abiencodedecode/abi_encode_call_declaration.sol` — excluded: .staticcall: .staticcall — EVM-only construct, no Soroban mapping
+- `abiencodedecode/abi_encode_call_is_consistent.sol` — excluded: abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_call_memory.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_call_special_args.sol` — excluded: abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_with_selector.sol` — excluded: abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_with_selectorv2.sol` — excluded: abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_with_signature.sol` — excluded: abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_with_signaturev2.sol` — excluded: abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
 - `arithmetics/check_var_init.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
 - `array/delete/delete_memory_array.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/IR/Value.cpp:502: void llvm::Value::doRAUW(llvm::Value*, llvm::Value::Repl…
 - `builtinFunctions/blockhash.sol` — excluded: blockhash: blockhash — EVM-only builtin, no Soroban primitive
 - `builtinFunctions/blockhash_shadow_resolution.sol` — excluded: blockhash: blockhash — EVM-only builtin, no Soroban primitive
+- `builtinFunctions/function_types_sig.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `builtinFunctions/msg_sig.sol` — excluded: msg.sig: msg.sig — EVM-only builtin, no Soroban primitive
+- `builtinFunctions/msg_sig_after_internal_call_is_same.sol` — excluded: msg.sig: msg.sig — EVM-only builtin, no Soroban primitive
 - `cleanup/cleanup_address_types_shortening.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `cleanup/indexed_log_topic_during_explicit_downcast_during_emissions.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `constants/asm_address_constant_regression.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `constants/asm_constant_file_level.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
+- `constants/function_unreferenced.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
 - `ecrecover/ecrecover.sol` — excluded: ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
 - `ecrecover/ecrecover_abiV2.sol` — excluded: ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
 - `ecrecover/failing_ecrecover_invalid_input.sol` — excluded: ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
 - `ecrecover/failing_ecrecover_invalid_input_proper.sol` — excluded: ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
+- `errors/error_selector.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
 - `events/event.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_anonymous_with_signature_collision.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_anonymous_with_signature_collision2.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
@@ -987,6 +969,9 @@ A file with more than one kind of failure is counted in each of its categories.
 - `events/event_emit_file_level.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_emit_from_other_contract.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_lots_of_data.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
+- `events/event_selector.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `events/event_selector_file_level.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `events/event_shadowing_file_level.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
 - `exponentiation/signed_base.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `exponentiation/small_exp.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
 - `expressions/bit_operators.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
@@ -996,6 +981,11 @@ A file with more than one kind of failure is counted in each of its categories.
 - `functionCall/delegatecall_return_value_pre_byzantium.sol` — excluded: .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
 - `functionCall/precompile_extcodesize_check.sol` — excluded: .staticcall: .staticcall — EVM-only construct, no Soroban mapping
 - `functionCall/value_test.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
+- `functionTypes/selector_assignment_expression.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/selector_expression_side_effect.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/selector_ternary.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/selector_ternary_function_pointer_from_function_call.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/stack_height_check_on_adding_gas_variable_to_function.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
 - `inlineAssembly/calldata_array_assign_dynamic.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/calldata_assign.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/calldata_assign_from_nowhere.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
@@ -1011,6 +1001,10 @@ A file with more than one kind of failure is counted in each of its categories.
 - `inlineAssembly/inlineasm_empty_let.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/slot_access.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/slot_access_via_mapping_pointer.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/include/llvm/IR/Instructions.h:2799: void llvm::PHINode::setIncomingValue(unsi…
+- `interfaceID/homer.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `interfaceID/interfaces.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `interfaceID/lisa.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
+- `interfaceID/lisa_interfaceId.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
 - `libraries/library_address.sol` — excluded: .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
 - `libraries/library_address_homestead.sol` — excluded: .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
 - `libraries/library_address_via_module.sol` — excluded: .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
@@ -1030,8 +1024,11 @@ A file with more than one kind of failure is counted in each of its categories.
 - `operators/shifts/shift_right_garbled_v2.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
 - `operators/userDefined/operator_return_parameter_cleanup.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `payable/no_nonpayable_circumvention_by_modifier.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
+- `revertStrings/library_non_view_call.sol` — excluded: abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
 - `smoke/basic.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
 - `smoke/fallback.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
+- `specialFunctions/abi_encode_with_signature_from_string.sol` — excluded: abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `specialFunctions/abi_functions_member_access.sol` — excluded: abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
 - `state/block_chainid.sol` — excluded: block.chainid: block.chainid — EVM-only builtin, no Soroban primitive
 - `state/block_coinbase.sol` — excluded: block.coinbase: block.coinbase — EVM-only builtin, no Soroban primitive
 - `state/block_difficulty.sol` — excluded: block.difficulty: block.difficulty — EVM-only builtin, no Soroban primitive
@@ -1041,10 +1038,12 @@ A file with more than one kind of failure is counted in each of its categories.
 - `state/block_prevrandao_pre_paris.sol` — excluded: block.prevrandao: block.prevrandao — EVM-only builtin, no Soroban primitive
 - `state/blockhash_basic.sol` — excluded: blockhash: blockhash — EVM-only builtin, no Soroban primitive
 - `state/gasleft.sol` — excluded: gasleft: gasleft — EVM-only builtin, no Soroban primitive
+- `state/msg_sig.sol` — excluded: msg.sig: msg.sig — EVM-only builtin, no Soroban primitive
 - `state/msg_value.sol` — excluded: msg.value: msg.value — offered by solang but no Soroban concept
 - `state/tx_gasprice.sol` — excluded: tx.gasprice: tx.gasprice — offered by solang but no Soroban concept
 - `state/tx_origin.sol` — excluded: tx.origin: tx.origin — EVM-only builtin, no Soroban primitive
 - `state/uncalled_blockhash.sol` — excluded: blockhash: blockhash — EVM-only builtin, no Soroban primitive
+- `userDefinedValueType/abicodec.sol` — excluded: abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
 - `userDefinedValueType/cleanup.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `userDefinedValueType/cleanup_abicoderv1.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
 - `userDefinedValueType/storage_signed.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping
@@ -1053,6 +1052,7 @@ A file with more than one kind of failure is counted in each of its categories.
 - `viaYul/conversion/implicit_cast_assignment.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
 - `viaYul/conversion/implicit_cast_function_call.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
 - `viaYul/conversion/implicit_cast_local_assignment.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
+- `viaYul/function_selector.sol` — excluded: .selector: .selector — EVM-only builtin, no Soroban primitive
 - `viaYul/return_and_convert.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
 - `viaYul/storage/mappings.sol` — excluded: assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::S…
 

@@ -7,9 +7,9 @@
 
 ## Headline
 
-Of **1239** candidates (1503 − 237 filtered − 27 housekeeping), **617 (49.8%)** pass; **416** gaps (mismatch/trap + non-filtered compile-fail) — solang's TODO list; **140** crashes and **3** timeouts (solang should reject cleanly / not hang).
+Of **1207** candidates (1503 − 269 filtered − 27 housekeeping), **617 (51.1%)** pass; **384** gaps (mismatch/trap + non-filtered compile-fail) — solang's TODO list; **140** crashes and **3** timeouts (solang should reject cleanly / not hang).
 
-**237** tests excluded (EVM-only, Soroban platform can't express — see the exclusion ledger below).
+**269** tests excluded (EVM-only, Soroban platform can't express — see the exclusion ledger below).
 
 Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nofaithful/unsupported).
 
@@ -21,8 +21,8 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 | PASS_SOME | 71 | 4.7% |
 | HAS_FAIL | 135 | 9.0% |
 | ONLY_OTHER | 62 | 4.1% |
-| GAP | 281 | 18.7% |
-| FILTERED | 237 | 15.8% |
+| GAP | 249 | 16.6% |
+| FILTERED | 269 | 17.9% |
 | UNSUPPORTED | 1 | 0.1% |
 | NO_BLOCK | 27 | 1.8% |
 | CRASH | 140 | 9.3% |
@@ -33,25 +33,25 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 | dir | files | pass_all | pass_some | has_fail | gap | filtered | other |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | (root) | 23 | 7 | 2 | 3 | 1 | 2 | 8 |
-| abiEncoderV1 | 30 | 8 | 1 | 13 | 4 | 4 | 0 |
+| abiEncoderV1 | 30 | 8 | 1 | 13 | 2 | 6 | 0 |
 | abiEncoderV2 | 62 | 6 | 5 | 31 | 4 | 8 | 8 |
-| abiencodedecode | 19 | 3 | 0 | 4 | 11 | 1 | 0 |
+| abiencodedecode | 19 | 3 | 0 | 4 | 4 | 8 | 0 |
 | accessor | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | arithmetics | 13 | 8 | 0 | 1 | 1 | 1 | 2 |
 | array | 227 | 117 | 14 | 10 | 48 | 17 | 21 |
 | asmForLoop | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
-| builtinFunctions | 21 | 5 | 0 | 8 | 3 | 4 | 1 |
+| builtinFunctions | 21 | 5 | 0 | 8 | 0 | 7 | 1 |
 | calldata | 24 | 11 | 0 | 6 | 3 | 0 | 4 |
 | cleanup | 16 | 4 | 0 | 5 | 4 | 3 | 0 |
 | constantEvaluator | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
-| constants | 10 | 3 | 1 | 0 | 3 | 2 | 1 |
+| constants | 10 | 3 | 1 | 0 | 2 | 3 | 1 |
 | constructor | 22 | 1 | 4 | 1 | 2 | 1 | 13 |
 | conversions | 2 | 1 | 0 | 0 | 0 | 0 | 1 |
 | deployedCodeExclusion | 12 | 0 | 0 | 0 | 3 | 7 | 2 |
 | ecrecover | 5 | 0 | 0 | 0 | 0 | 5 | 0 |
 | enums | 11 | 8 | 1 | 2 | 0 | 0 | 0 |
-| errors | 12 | 11 | 0 | 0 | 1 | 0 | 0 |
-| events | 41 | 19 | 3 | 2 | 4 | 8 | 5 |
+| errors | 12 | 11 | 0 | 0 | 0 | 1 | 0 |
+| events | 41 | 19 | 3 | 2 | 1 | 11 | 5 |
 | exponentiation | 3 | 0 | 0 | 0 | 1 | 2 | 0 |
 | expressions | 19 | 13 | 0 | 0 | 5 | 1 | 0 |
 | externalContracts | 14 | 0 | 0 | 0 | 5 | 3 | 6 |
@@ -60,13 +60,13 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 | freeFunctions | 9 | 7 | 1 | 0 | 0 | 0 | 1 |
 | functionCall | 58 | 18 | 4 | 2 | 10 | 9 | 15 |
 | functionSelector | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| functionTypes | 31 | 2 | 0 | 0 | 16 | 2 | 11 |
+| functionTypes | 31 | 2 | 0 | 0 | 11 | 7 | 11 |
 | getters | 12 | 6 | 0 | 0 | 6 | 0 | 0 |
 | immutable | 17 | 10 | 1 | 1 | 2 | 1 | 2 |
 | inheritance | 25 | 11 | 1 | 1 | 5 | 0 | 7 |
 | inlineAssembly | 54 | 6 | 0 | 2 | 0 | 44 | 2 |
 | integer | 5 | 3 | 0 | 0 | 2 | 0 | 0 |
-| interfaceID | 6 | 2 | 0 | 0 | 4 | 0 | 0 |
+| interfaceID | 6 | 2 | 0 | 0 | 0 | 4 | 0 |
 | isoltestTesting | 10 | 1 | 1 | 0 | 0 | 0 | 8 |
 | libraries | 62 | 20 | 11 | 1 | 5 | 10 | 15 |
 | literals | 11 | 8 | 0 | 2 | 0 | 0 | 1 |
@@ -78,13 +78,13 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 | optimizer | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | payable | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
 | receive | 3 | 0 | 0 | 1 | 0 | 0 | 2 |
-| revertStrings | 24 | 4 | 1 | 3 | 3 | 1 | 12 |
+| revertStrings | 24 | 4 | 1 | 3 | 2 | 2 | 12 |
 | reverts | 10 | 4 | 0 | 3 | 0 | 3 | 0 |
 | salted_create | 3 | 0 | 0 | 0 | 2 | 0 | 1 |
 | shanghai | 2 | 1 | 0 | 0 | 0 | 1 | 0 |
 | smoke | 10 | 4 | 2 | 0 | 1 | 2 | 1 |
-| specialFunctions | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
-| state | 19 | 0 | 0 | 2 | 1 | 14 | 2 |
+| specialFunctions | 3 | 1 | 0 | 0 | 0 | 2 | 0 |
+| state | 19 | 0 | 0 | 2 | 0 | 15 | 2 |
 | statements | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | storage | 18 | 10 | 1 | 0 | 3 | 0 | 4 |
 | strings | 13 | 11 | 0 | 1 | 1 | 0 | 0 |
@@ -93,11 +93,11 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 | types | 35 | 21 | 2 | 3 | 6 | 0 | 3 |
 | underscore | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | uninitializedFunctionPointer | 6 | 0 | 0 | 0 | 0 | 2 | 4 |
-| userDefinedValueType | 30 | 1 | 3 | 1 | 6 | 10 | 9 |
+| userDefinedValueType | 30 | 1 | 3 | 1 | 5 | 11 | 9 |
 | using | 15 | 6 | 2 | 2 | 2 | 0 | 3 |
 | variables | 9 | 5 | 0 | 1 | 2 | 0 | 1 |
 | various | 63 | 17 | 1 | 3 | 18 | 13 | 11 |
-| viaYul | 91 | 47 | 2 | 3 | 12 | 20 | 7 |
+| viaYul | 91 | 47 | 2 | 3 | 11 | 21 | 7 |
 | virtualFunctions | 6 | 2 | 1 | 0 | 1 | 0 | 2 |
 
 ## Failures (mismatch / trap) — 135 file(s)
@@ -234,25 +234,16 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `array/array_storage_push_empty.sol` — exceeded 10s
 - `array/array_storage_push_pop.sol` — exceeded 10s
 
-## Gaps — clean compile-fail, portable source (solang TODO) — 281 file(s)
+## Gaps — clean compile-fail, portable source (solang TODO) — 249 file(s)
 
-- `abiEncoderV1/abi_encode_call.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'
 - `abiEncoderV1/abi_encode_calldata_slice.sol` — solang: slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet
-- `abiEncoderV1/abi_encode_empty_string.sol` — solang: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.enco…
 - `abiEncoderV1/decode_slice.sol` — solang: slice not supported yet [warning: declaration of 'f' shadows function]
 - `abiEncoderV2/abi_encode_calldata_slice.sol` — solang: slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet
 - `abiEncoderV2/calldata_array_function_types.sol` — solang: conversion from function() external returns (uint256)[] to function() external returns (uint256)[] not possible; conversion from function() external returns (uint256)[] to function() external returns (uint256)[] not possible
 - `abiEncoderV2/calldata_array_static_dynamic_static.sol` — solang: conversion from uint8[1][] to uint8 not possible; conversion from uint8[1][] to uint8 not possible; conversion from uint256[2][] to uint256 not possible; conversion from uint256[2][] to uint256 not possible
 - `abiEncoderV2/struct/struct_function.sol` — solang: method 'f' does not exist
 - `abiencodedecode/abi_encode_call.sol` — solang: 'length' not found; new cannot allocate type 'usertype C.UnsignedNumber'
-- `abiencodedecode/abi_encode_call_is_consistent.sol` — solang: variable cannot be declared external; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions…
-- `abiencodedecode/abi_encode_call_memory.sol` — solang: conversion from function() external to function() external not possible
-- `abiencodedecode/abi_encode_call_special_args.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.en…
 - `abiencodedecode/abi_encode_call_uint_bytes.sol` — solang: slice not supported yet
-- `abiencodedecode/abi_encode_with_selector.sol` — solang: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.enco…
-- `abiencodedecode/abi_encode_with_selectorv2.sol` — solang: 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSelector' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.enco…
-- `abiencodedecode/abi_encode_with_signature.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.en…
-- `abiencodedecode/abi_encode_with_signaturev2.sol` — solang: 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.encodeCall' or 'abi.encode("name", args...)'; 'abi.encodeWithSignature' is not available on Soroban, because Soroban calls functions by name, not by selector. Use 'abi.en…
 - `abiencodedecode/contract_array.sol` — solang: new cannot construct array of 'contract C'
 - `abiencodedecode/contract_array_v2.sol` — solang: new cannot construct array of 'contract C'
 - `arithmetics/signed_mod.sol` — solang: value 57896044618658097711785492504343953926634992332820282019728792003956564819968 does not fit into type int256.; value 57896044618658097711785492504343953926634992332820282019728792003956564819968 does not fit into type int256.
@@ -296,10 +287,21 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `array/pop/array_pop_isolated.sol` — solang: 'pop' not found
 - `array/pop/byte_array_pop_isolated.sol` — solang: 'pop' not found
 - `array/push/push_no_args_1d.sol` — solang: expression is not assignable
-- … and 221 more
+- `array/push/push_no_args_2d.sol` — solang: expression is not assignable
+- `array/push/push_no_args_bytes.sol` — solang: expression is not assignable
+- `array/slices/array_slice_calldata_as_argument_of_external_calls.sol` — solang: slice not supported yet; slice not supported yet; slice not supported yet; slice not supported yet
+- `array/slices/array_slice_calldata_to_calldata.sol` — solang: slice not supported yet; slice not supported yet
+- `array/slices/array_slice_calldata_to_memory.sol` — solang: slice not supported yet; slice not supported yet; slice not supported yet
+- `array/slices/array_slice_calldata_to_storage.sol` — solang: slice not supported yet
+- `array/string_allocation_bug.sol` — solang: type 'struct Sample.s' is not supported as a Soroban public variable accessor return value
+- `array/strings_in_struct.sol` — solang: type 'struct buggystruct.Buggy' is not supported as a Soroban public variable accessor return value
+- `c99_scoping_activation.sol` — solang: x is already declared; x is already declared; x is already declared; x is already declared
+- … and 189 more
 
-## Exclusion ledger — filtered (EVM-only, platform can't express) — 237 file(s)
+## Exclusion ledger — filtered (EVM-only, platform can't express) — 269 file(s)
 
+- `abiEncoderV1/abi_encode_call.sol` — abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `abiEncoderV1/abi_encode_empty_string.sol` — abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive [warning: 'msg' shadows name of a builtin]
 - `abiEncoderV1/cleanup/cleanup.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): Found IntValue(IntValue { int_value: Value { name: "", address: 0x…, is_const: false, is_null: false, is_undef: false, llvm_value: "i64 %2", llvm_type: "i64" } }) but expected the ArrayValue…
 - `abiEncoderV1/dynamic_memory_copy.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `abiEncoderV1/return_dynamic_types_cross_call_out_of_range_1.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -313,6 +315,13 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `abiEncoderV2/cleanup/static_array.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `abiEncoderV2/struct/struct_validation.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `abiencodedecode/abi_encode_call_declaration.sol` — .staticcall: .staticcall — EVM-only construct, no Soroban mapping
+- `abiencodedecode/abi_encode_call_is_consistent.sol` — abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_call_memory.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_call_special_args.sol` — abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive [warning: return variable 'a' has never been assigned; return variable 'b' has never been assigned]
+- `abiencodedecode/abi_encode_with_selector.sol` — abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_with_selectorv2.sol` — abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_with_signature.sol` — abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `abiencodedecode/abi_encode_with_signaturev2.sol` — abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
 - `arithmetics/check_var_init.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `array/array_storage_index_zeroed_test.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `array/byte_array_storage_layout.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -336,6 +345,9 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `asmForLoop/for_loop_nested.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `builtinFunctions/blockhash.sol` — blockhash: blockhash — EVM-only builtin, no Soroban primitive
 - `builtinFunctions/blockhash_shadow_resolution.sol` — blockhash: blockhash — EVM-only builtin, no Soroban primitive [warning: 'blockhash' shadows name of a builtin]
+- `builtinFunctions/function_types_sig.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `builtinFunctions/msg_sig.sol` — msg.sig: msg.sig — EVM-only builtin, no Soroban primitive
+- `builtinFunctions/msg_sig_after_internal_call_is_same.sol` — msg.sig: msg.sig — EVM-only builtin, no Soroban primitive
 - `builtinFunctions/ripemd160.sol` — ripemd160: ripemd160 — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): hash builtins is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `builtinFunctions/ripemd160_packed.sol` — ripemd160: ripemd160 — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): hash builtins is not supported for target soroban (at solang/src/emit/soroban/target.rs:27:5)
 - `byte_array_to_storage_cleanup.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -344,6 +356,7 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `cleanup/indexed_log_topic_during_explicit_downcast_during_emissions.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `constants/asm_address_constant_regression.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `constants/asm_constant_file_level.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
+- `constants/function_unreferenced.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
 - `constructor/callvalue_check.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `deployedCodeExclusion/bound_function.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `deployedCodeExclusion/library_function.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
@@ -357,6 +370,7 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `ecrecover/failing_ecrecover_invalid_input.sol` — ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
 - `ecrecover/failing_ecrecover_invalid_input_asm.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `ecrecover/failing_ecrecover_invalid_input_proper.sol` — ecrecover: ecrecover — EVM-only builtin, no Soroban primitive
+- `errors/error_selector.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive [warning: E is already defined as an error]
 - `events/event.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_anonymous_with_signature_collision.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_anonymous_with_signature_collision2.sol` — msg.value: msg.value — offered by solang but no Soroban concept
@@ -365,6 +379,9 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `events/event_emit_file_level.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_emit_from_other_contract.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `events/event_lots_of_data.sol` — msg.value: msg.value — offered by solang but no Soroban concept
+- `events/event_selector.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `events/event_selector_file_level.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `events/event_shadowing_file_level.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
 - `exponentiation/signed_base.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `exponentiation/small_exp.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::StringRef, uint8_t): Assertion `(((slen-1)*64)/22 <= numbits || radix != 10) && "Insufficient bit width"' failed.
 - `expressions/bit_operators.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/lib/Support/APInt.cpp:2106: void llvm::APInt::fromString(unsigned int, llvm::StringRef, uint8_t): Assertion `(((slen-1)*64)/22 <= numbits || radix != 10) && "Insufficient bit width"' failed.
@@ -382,6 +399,11 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `functionCall/value_test.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `functionTypes/comparison_operator_for_external_function_cleans_dirty_bits.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `functionTypes/inline_array_with_value_call_option.sol` — msg.value: msg.value — offered by solang but no Soroban concept; also crashed: solang panicked mid-compile (ICE): internal error: entered unreachable code (at solang/src/sema/mutability.rs:437:18)
+- `functionTypes/selector_assignment_expression.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/selector_expression_side_effect.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/selector_ternary.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/selector_ternary_function_pointer_from_function_call.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `functionTypes/stack_height_check_on_adding_gas_variable_to_function.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
 - `immutable/immutable_signed.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal returns (uint256)' is not supported by the Soroban encoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:839:14)
 - `inlineAssembly/basefee_berlin_function.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `inlineAssembly/calldata_array_assign_dynamic.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
@@ -427,6 +449,10 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `inlineAssembly/shadowing_local_function_opcode.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `inlineAssembly/slot_access.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
 - `inlineAssembly/slot_access_via_mapping_pointer.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also killed by signal 6: sorobench: llvm/include/llvm/IR/Instructions.h:2799: void llvm::PHINode::setIncomingValue(unsigned int, llvm::Value*): Assertion `getType() == V->getType() && "All operands to PHI node must be the same type as the …
+- `interfaceID/homer.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `interfaceID/interfaces.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `interfaceID/lisa.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
+- `interfaceID/lisa_interfaceId.sol` — .selector: .selector — EVM-only builtin, no Soroban primitive
 - `libraries/library_address.sol` — .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
 - `libraries/library_address_homestead.sol` — .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
 - `libraries/library_address_via_module.sol` — .delegatecall: .delegatecall — EVM-only construct, no Soroban mapping
@@ -460,45 +486,19 @@ Call-level across ran files: **2096 pass**, **463 fail**, 420 other (skipped/nof
 - `optimizer/shift_bytes.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `payable/no_nonpayable_circumvention_by_modifier.sol` — msg.value: msg.value — offered by solang but no Soroban concept
 - `revertStrings/invalid_abi_decoding_memory_v1.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
+- `revertStrings/library_non_view_call.sol` — abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
 - `reverts/invalid_instruction.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `reverts/revert.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `reverts/revert_return_area.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `shanghai/evmone_support.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `smoke/basic.sol` — msg.value: msg.value — offered by solang but no Soroban concept [warning: declaration of 'd' shadows function]
 - `smoke/fallback.sol` — msg.value: msg.value — offered by solang but no Soroban concept
+- `specialFunctions/abi_encode_with_signature_from_string.sol` — abi.encodeWithSignature: abi.encodeWithSignature — EVM-only builtin, no Soroban primitive
+- `specialFunctions/abi_functions_member_access.sol` — abi.encodeWithSelector: abi.encodeWithSelector — EVM-only builtin, no Soroban primitive
 - `state/block_basefee.sol` — block.basefee: block.basefee — EVM-only builtin, no Soroban primitive; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
 - `state/block_chainid.sol` — block.chainid: block.chainid — EVM-only builtin, no Soroban primitive
 - `state/block_coinbase.sol` — block.coinbase: block.coinbase — EVM-only builtin, no Soroban primitive
 - `state/block_difficulty.sol` — block.difficulty: block.difficulty — EVM-only builtin, no Soroban primitive
 - `state/block_difficulty_post_paris.sol` — block.difficulty: block.difficulty — EVM-only builtin, no Soroban primitive
-- `state/block_gaslimit.sol` — block.gaslimit: block.gaslimit — EVM-only builtin, no Soroban primitive
-- `state/block_prevrandao.sol` — block.prevrandao: block.prevrandao — EVM-only builtin, no Soroban primitive
-- `state/block_prevrandao_pre_paris.sol` — block.prevrandao: block.prevrandao — EVM-only builtin, no Soroban primitive
-- `state/blockhash_basic.sol` — blockhash: blockhash — EVM-only builtin, no Soroban primitive
-- `state/gasleft.sol` — gasleft: gasleft — EVM-only builtin, no Soroban primitive
-- `state/msg_value.sol` — msg.value: msg.value — offered by solang but no Soroban concept
-- `state/tx_gasprice.sol` — tx.gasprice: tx.gasprice — offered by solang but no Soroban concept
-- `state/tx_origin.sol` — tx.origin: tx.origin — EVM-only builtin, no Soroban primitive
-- `state/uncalled_blockhash.sol` — blockhash: blockhash — EVM-only builtin, no Soroban primitive
-- `structs/recursive_struct_2.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `structs/struct_delete_storage_nested_small.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `structs/struct_delete_storage_small.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `structs/struct_delete_storage_with_array.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `structs/struct_delete_storage_with_arrays_small.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `tryCatch/invalid_error_encoding.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `tryCatch/malformed_error.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `tryCatch/malformed_panic.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `tryCatch/malformed_panic_2.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `tryCatch/malformed_panic_3.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `tryCatch/malformed_panic_4.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `uninitializedFunctionPointer/uninitialized_internal_storage_function_legacy.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:369:14)
-- `uninitializedFunctionPointer/uninitialized_internal_storage_function_via_yul.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): type 'function() internal' is not supported by the Soroban decoder for target soroban (at solang/src/codegen/targets/soroban/encoding.rs:369:14)
-- `unused_store_storage_removal_bug.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `userDefinedValueType/assembly_access_bytes2_abicoder_v1.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): assertion `left == right` failed   left: 32  right: 2 (at solang/src/emit/expression.rs:2847:13)
-- `userDefinedValueType/assembly_access_bytes2_abicoder_v2.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): assertion `left == right` failed   left: 32  right: 2 (at solang/src/emit/expression.rs:2847:13)
-- `userDefinedValueType/cleanup.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
-- `userDefinedValueType/cleanup_abicoderv1.sol` — assembly: assembly — EVM-only construct, no Soroban mapping
-- `userDefinedValueType/dirty_slot.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- `userDefinedValueType/dirty_uint8_read.sol` — assembly: assembly — EVM-only construct, no Soroban mapping; also crashed: solang panicked mid-compile (ICE): not implemented (at solang/src/sema/yul/builtin.rs:25:32)
-- … and 37 more
+- … and 69 more
 
